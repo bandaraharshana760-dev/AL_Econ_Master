@@ -59,11 +59,33 @@ else:
 
         # Upload PDF to Gemini API and process
         uploaded_file = client.files.upload(file=local_pdf)
-        prompt = (
-            "You are an expert Sri Lankan A/L Economics tutor. "
-            "Read this PDF thoroughly and extract all key concepts, questions, or summaries "
-            "in clear, structured Sinhala. Output the result as a clean JSON object."
+        prompt =         prompt = (
+            "You are an expert Sri Lankan A/L Economics teacher writing a complete, exam-ready textbook. "
+            "Read this PDF thoroughly and extract EVERY SINGLE detail, concept, definition, characteristic, "
+            "comparison, formula, diagram explanation, and example in clear, detailed Sinhala. "
+            "Do NOT summarize briefly or skip anything — treat this as a full study guide so a student "
+            "can score an 'A' solely from this output.\n\n"
+            "Return ONLY a valid JSON object matching this exact structure (no markdown backticks):\n"
+            "{\n"
+            '  "chapter": "01",\n'
+            '  "title": "පාඩමේ සම්පූර්ණ නම",\n'
+            '  "sections": [\n'
+            "    {\n"
+            '      "section_number": "1.1",\n'
+            '      "title": "උප-පාඩමේ නම",\n'
+            '      "concepts": [\n'
+            "        {\n"
+            '          "name": "සංකල්පයේ නම",\n'
+            '          "definition": "පැහැදිලි, නිවැරදි සිංහල නිර්වචනය",\n'
+            '          "detailed_notes": ["කරුණ 1", "කරුණ 2", "විභාගයට වැදගත් ලක්ෂණ"],\n'
+            '          "examples": ["ප්‍රායෝගික උදාහරණය 1", "උදාහරණය 2"]\n'
+            "        }\n"
+            "      ]\n"
+            "    }\n"
+            "  ]\n"
+            "}"
         )
+
         response = client.models.generate_content(
             model="gemini-3.5-flash-lite",
 
