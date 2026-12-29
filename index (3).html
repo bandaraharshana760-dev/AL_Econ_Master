@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="si" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <title>AL Econ Master — 2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #060913;
+      --bg-gradient: radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+                     radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.16), transparent 40%),
+                     radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.10), transparent 42%);
+      --surface: rgba(15, 23, 42, 0.68);
+      --surface-elevated: rgba(24, 34, 60, 0.82);
+      --surface-solid: #0f172a;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.35);
+      --accent: #a78bfa;
+      --accent-glow: rgba(167, 139, 250, 0.35);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --success-glow: rgba(16, 185, 129, 0.45);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.16);
+      --danger-glow: rgba(244, 63, 94, 0.4);
+      --nav-bg: rgba(10, 15, 30, 0.84);
+      --shadow-card: 0 12px 32px rgba(2, 6, 23, 0.5);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --blur: blur(18px);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f1f5f9;
+      --bg-gradient: radial-gradient(circle at 12% 8%, rgba(14, 165, 233, 0.14), transparent 40%),
+                     radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.12), transparent 42%),
+                     radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.10), transparent 45%);
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-elevated: rgba(255, 255, 255, 0.95);
+      --surface-solid: #ffffff;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --primary: #0284c7;
+      --primary-glow: rgba(2, 132, 199, 0.25);
+      --accent: #7c3aed;
+      --accent-glow: rgba(124, 58, 237, 0.22);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --success-glow: rgba(5, 150, 105, 0.30);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.11);
+      --danger-glow: rgba(225, 29, 72, 0.26);
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
+      line-height: 1.58;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .app-shell {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 14px 14px calc(112px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+    }
+
+    body.focus-mode .topbar,
+    body.focus-mode .bottom-nav,
+    body.focus-mode .mcq-filters-wrap {
+      display: none !important;
+    }
+    body.focus-mode .app-shell {
+      padding-top: 16px;
+      padding-bottom: 32px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      background: var(--nav-bg);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      box-shadow: 0 4px 14px var(--primary-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warning);
+      box-shadow: 0 0 8px var(--warning);
+    }
+    .status-dot.live { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .status-dot.offline { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 15px;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .icon-btn:active { transform: scale(0.91); }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--surface);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.25s ease;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .section-title .muted {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .tab-view {
+      display: none;
+      animation: fadeSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-view.active { display: block; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 50;
+      width: min(calc(100% - 24px), 480px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.55);
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 4px;
+      border-radius: 20px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      transition: color 0.2s ease, background 0.22s ease, transform 0.15s ease;
+    }
+    .nav-item:active { transform: scale(0.93); }
+    .nav-item .nav-icon { font-size: 18px; line-height: 1; transition: transform 0.2s ease; }
+    .nav-item.active {
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(139, 92, 246, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.30);
+    }
+    .nav-item.active .nav-icon { transform: translateY(-1px) scale(1.08); }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: 16%;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--warning);
+      color: #111827;
+      font-size: 9px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-badge.show { display: inline-flex; }
+
+    /* Home Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 148px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 440px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .ring-wrap { margin: 0 auto; }
+      .hero-legend { justify-content: center; }
+    }
+    .ring-wrap { position: relative; width: 148px; height: 148px; flex-shrink: 0; }
+    .ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: var(--border-strong); stroke-linecap: round; }
+    .ring-progress { fill: none; stroke-linecap: round; transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ring-center {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; pointer-events: none;
+    }
+    .ring-center strong { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+    .ring-center span { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .hero-info h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .hero-info p { font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; }
+    .hero-legend { display: flex; flex-wrap: wrap; gap: 10px; }
+    .legend-item {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 12px; background: var(--surface-elevated); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 600;
+    }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+    /* Streak */
+    .streak-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+    .streak-count { display: flex; align-items: center; gap: 8px; }
+    .streak-fire {
+      width: 38px; height: 38px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(244, 63, 94, 0.25));
+      border: 1px solid rgba(245, 158, 11, 0.4); display: grid; place-items: center;
+      font-size: 20px; box-shadow: 0 0 18px rgba(245, 158, 11, 0.28);
+    }
+    .week-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .day-dot-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .day-dot {
+      width: 100%; max-width: 34px; aspect-ratio: 1; border-radius: 50%;
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 12px; color: var(--text-dim);
+      transition: all 0.25s ease;
+    }
+    .day-dot.active {
+      background: linear-gradient(135deg, #f59e0b, #fb7185);
+      border-color: rgba(255, 255, 255, 0.4); color: #fff;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
+    }
+    .day-dot.today { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .day-label { font-size: 10px; font-weight: 600; color: var(--text-muted); }
+
+    /* Pill Tags */
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; width: fit-content;
+    }
+    .pill-tag.blue { background: rgba(56, 189, 248, 0.18); color: var(--primary); }
+    .pill-tag.red { background: var(--danger-soft); color: var(--danger); }
+    .pill-tag.green { background: var(--success-soft); color: var(--success); }
+    .pill-tag.amber { background: var(--warning-soft); color: var(--warning); }
+    .pill-tag.purple { background: rgba(167, 139, 250, 0.18); color: var(--accent); }
+
+    /* Quick Actions */
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 500px) { .quick-grid { grid-template-columns: 1fr; } }
+    .action-card {
+      padding: 15px; border-radius: var(--radius-lg); background: var(--surface);
+      backdrop-filter: var(--blur); border: 1px solid var(--border); box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px; text-align: left;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+    .action-card:active { transform: scale(0.98); }
+    .action-card.continue {
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.65));
+      border-color: rgba(56, 189, 248, 0.30);
+    }
+    .action-card.weak {
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.15), rgba(15, 23, 42, 0.65));
+      border-color: rgba(244, 63, 94, 0.30);
+    }
+    [data-theme="light"] .action-card.continue { background: linear-gradient(145deg, rgba(14, 165, 233, 0.12), rgba(255, 255, 255, 0.9)); }
+    [data-theme="light"] .action-card.weak { background: linear-gradient(145deg, rgba(225, 29, 72, 0.10), rgba(255, 255, 255, 0.9)); }
+    .action-card h3 { font-size: 14.5px; font-weight: 700; }
+    .action-card p { font-size: 12px; color: var(--text-muted); }
+
+    /* Chapters */
+    .chapter-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .chapter-card {
+      padding: 13px; border-radius: var(--radius-md); background: var(--surface-elevated);
+      border: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; text-align: left;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .chapter-card.live { border-color: rgba(56, 189, 248, 0.40); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.12); }
+    .chapter-card.live:active { transform: scale(0.97); }
+    .chapter-card.locked { opacity: 0.56; }
+    .chapter-num { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .chapter-title { font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+
+    /* Segmented Control */
+    .segmented {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px;
+      border-radius: 16px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .seg-btn {
+      padding: 9px 6px; border-radius: 12px; font-size: 12.5px; font-weight: 700;
+      color: var(--text-muted); transition: all 0.2s ease;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    /* Overview / Syllabus Target Banner */
+    .overview-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(167, 139, 250, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      margin-bottom: 14px;
+    }
+    .overview-banner-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer;
+    }
+    .overview-banner-head h3 { font-size: 13.5px; font-weight: 800; color: var(--primary); }
+    .overview-banner-body {
+      display: none; margin-top: 10px; padding-top: 10px;
+      border-top: 1px dashed var(--border-strong); font-size: 12.5px; color: var(--text-muted);
+    }
+    .overview-banner.open .overview-banner-body { display: block; animation: fadeSlideUp 0.2s ease; }
+
+    /* Today's Target Banner */
+    .target-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.10));
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      margin-bottom: 12px; font-size: 12px;
+    }
+    .target-banner strong { color: var(--warning); font-size: 12.5px; }
+
+    /* Search & Chips */
+    .search-box { position: relative; margin-bottom: 10px; }
+    .search-box input {
+      width: 100%; padding: 11px 14px 11px 38px; border-radius: 14px;
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      font-size: 13.5px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 15px; opacity: 0.7; }
+
+    .chips-row {
+      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0; padding: 6px 12px; border-radius: 999px;
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+    .chip:active { transform: scale(0.95); }
+    .chip.active { background: rgba(56, 189, 248, 0.2); border-color: var(--primary); color: var(--text); }
+    .chip.danger.active { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .chip.star.active { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+
+    /* Topic Hub Cards (1.1 - 1.9) */
+    .topic-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .topic-pill-card {
+      padding: 10px 10px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: left;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .topic-pill-card:active { transform: scale(0.96); }
+    .topic-pill-card.active {
+      border-color: var(--primary);
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.2), var(--surface-elevated));
+    }
+    .topic-pill-card.done { border-color: rgba(16, 185, 129, 0.45); }
+    .topic-pill-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 800; color: var(--primary); margin-bottom: 3px;
+    }
+    .topic-pill-card.done .topic-pill-top { color: var(--success); }
+    .topic-pill-name {
+      font-size: 11px; font-weight: 600; color: var(--text);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      line-height: 1.3; min-height: 28px;
+    }
+    .topic-progress-bar {
+      height: 4px; border-radius: 99px; background: var(--border-strong); margin-top: 6px; overflow: hidden;
+    }
+    .topic-progress-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.35s ease;
+    }
+
+    /* Accordion Section */
+    .accordion-section {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .accordion-section.today-target {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .accordion-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 15px; cursor: pointer;
+      background: rgba(148, 163, 184, 0.04);
+      user-select: none;
+    }
+    .accordion-head-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+    .accordion-code-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .accordion-title { font-size: 14px; font-weight: 800; line-height: 1.35; }
+    .accordion-head-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .accordion-chevron { font-size: 13px; color: var(--text-muted); transition: transform 0.22s ease; }
+    .accordion-section.open .accordion-chevron { transform: rotate(180deg); }
+    .accordion-body { display: none; padding: 0 12px 12px; }
+    .accordion-section.open .accordion-body { display: block; animation: fadeSlideUp 0.2s ease; }
+
+    /* Global / Section View Toggle */
+    .mode-toggle {
+      display: inline-flex; padding: 2px; border-radius: 999px;
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .mode-toggle button {
+      padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+    .mode-toggle button.active { background: var(--primary); color: #fff; }
+
+    /* 3-Layer Concept Cards */
+    .concept-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-top: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .concept-card.learned { border-color: rgba(16, 185, 129, 0.42); }
+    .concept-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    }
+    .concept-title { font-size: 14px; font-weight: 800; line-height: 1.35; }
+    .concept-hook {
+      font-size: 12.8px; color: var(--text); margin-top: 6px;
+      padding: 8px 10px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--primary);
+    }
+    .concept-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mini-btn {
+      width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+      background: var(--surface); border: 1px solid var(--border); font-size: 14px;
+      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .mini-btn:active { transform: scale(0.9); }
+    .mini-btn.starred { background: var(--warning-soft); border-color: var(--warning); }
+    .mini-btn.checked { background: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 800; }
+
+    .concept-layers { margin-top: 10px; display: grid; gap: 8px; }
+    .concept-card.short-mode .layer-full { display: none; }
+    .notes-box {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; font-size: 12.5px;
+    }
+    [data-theme="light"] .notes-box { background: rgba(241, 245, 249, 0.75); }
+    .notes-box .box-label {
+      display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--accent); margin-bottom: 5px;
+    }
+    .notes-box ul { padding-left: 16px; display: grid; gap: 4px; }
+    .notes-box li { line-height: 1.5; }
+    .example-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 12px; padding: 9px 12px; font-size: 12.5px;
+    }
+    .example-box .box-label { display: block; font-size: 10.5px; font-weight: 800; color: var(--success); margin-bottom: 3px; }
+    .trap-box {
+      background: rgba(245, 158, 11, 0.10);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 12px; padding: 9px 12px; font-size: 12.5px;
+    }
+    .trap-box .box-label { display: block; font-size: 10.5px; font-weight: 800; color: var(--warning); margin-bottom: 3px; }
+
+    /* Markdown / Data Table */
+    .table-wrap { width: 100%; overflow-x: auto; margin: 8px 0; border-radius: 10px; border: 1px solid var(--border-strong); }
+    .econ-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 260px; }
+    .econ-table th, .econ-table td {
+      padding: 7px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top;
+    }
+    .econ-table th { background: rgba(56, 189, 248, 0.14); font-weight: 700; color: var(--text); }
+
+    /* Section Micro-Sprint Quiz */
+    .micro-sprint {
+      margin-top: 12px; padding: 12px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), rgba(56, 189, 248, 0.10));
+      border: 1px solid rgba(16, 185, 129, 0.36);
+    }
+    .micro-sprint h4 { font-size: 12px; font-weight: 800; color: var(--success); margin-bottom: 6px; }
+    .micro-sprint p { font-size: 12.5px; font-weight: 600; margin-bottom: 8px; }
+    .micro-opts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .micro-btn {
+      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+    .micro-btn:active { transform: scale(0.95); }
+    .micro-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .micro-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .micro-feedback { margin-top: 7px; font-size: 12px; color: var(--text-muted); }
+
+    /* 3D Flashcards */
+    .flash-stage { perspective: 1100px; margin: 12px 0 14px; }
+    .flash-card {
+      position: relative; width: 100%; min-height: 260px;
+      transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer;
+    }
+    .flash-card.flipped { transform: rotateY(180deg); }
+    .flash-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      padding: 22px; border-radius: var(--radius-lg); background: var(--surface-elevated);
+      border: 1px solid var(--border-strong); box-shadow: var(--shadow-card);
+    }
+    .flash-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.12), var(--surface-elevated));
+      border-color: rgba(16, 185, 129, 0.35);
+      align-items: flex-start; text-align: left; justify-content: flex-start; overflow-y: auto;
+    }
+    .flash-face h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .flash-hint { font-size: 11.5px; color: var(--text-dim); margin-top: 12px; }
+    .srs-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .srs-btn {
+      padding: 11px 8px; border-radius: 14px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid var(--border); transition: transform 0.15s ease;
+    }
+    .srs-btn:active { transform: scale(0.95); }
+    .srs-btn span { display: block; font-size: 10px; font-weight: 500; opacity: 0.85; margin-top: 2px; }
+    .srs-btn.hard { background: var(--danger-soft); border-color: rgba(244, 63, 94, 0.4); color: var(--danger); }
+    .srs-btn.good { background: var(--warning-soft); border-color: rgba(245, 158, 11, 0.4); color: var(--warning); }
+    .srs-btn.easy { background: var(--success-soft); border-color: rgba(16, 185, 129, 0.4); color: var(--success); }
+
+    /* Diagrams */
+    .diagram-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 14px; margin-bottom: 14px;
+    }
+    .diagram-svg-box {
+      width: 100%; background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px; margin: 10px 0;
+    }
+    .diagram-svg-box svg { width: 100%; height: auto; display: block; }
+    .sim-slider-row { margin: 12px 0; }
+    .sim-slider-row label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .sim-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .sim-metric {
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 6px; text-align: center;
+    }
+    .sim-metric strong { display: block; font-size: 15px; color: var(--primary); }
+    .sim-metric span { font-size: 10px; color: var(--text-muted); }
+
+    /* MCQs */
+    .timer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 16px; background: var(--surface);
+      border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .timer-display { font-family: 'Inter', monospace; font-size: 17px; font-weight: 800; letter-spacing: 0.04em; color: var(--primary); }
+    .btn-pill {
+      padding: 7px 12px; border-radius: 999px; background: var(--surface-elevated);
+      border: 1px solid var(--border); font-size: 11.5px; font-weight: 700;
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+    .btn-pill:active { transform: scale(0.95); }
+    .btn-pill.primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; border-color: transparent; }
+
+    .mcq-card {
+      position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow-card);
+    }
+    .mcq-card.glow-correct { border-color: var(--success); box-shadow: 0 0 26px var(--success-glow); }
+    .mcq-card.shake-wrong { animation: softShake 0.42s ease; border-color: var(--danger); box-shadow: 0 0 22px var(--danger-glow); }
+    @keyframes softShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .mcq-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .mcq-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .mcq-question { font-size: 14.2px; font-weight: 700; line-height: 1.5; margin-bottom: 12px; white-space: pre-line; }
+    .options-list { display: grid; gap: 8px; }
+    .opt-btn {
+      width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      border-radius: 14px; background: var(--surface-elevated); border: 1px solid var(--border);
+      text-align: left; font-size: 13px; font-weight: 500;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .opt-btn:active { transform: scale(0.985); }
+    .opt-num {
+      width: 24px; height: 24px; border-radius: 8px; background: rgba(148, 163, 184, 0.18);
+      display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0;
+    }
+    .opt-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--text); }
+    .opt-btn.correct .opt-num { background: var(--success); color: #fff; }
+    .opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); }
+    .opt-btn.wrong .opt-num { background: var(--danger); color: #fff; }
+
+    .analysis-box {
+      margin-top: 12px; padding: 12px; border-radius: 14px;
+      background: var(--surface-elevated); border: 1px solid var(--border-strong);
+      font-size: 12.5px; animation: fadeSlideUp 0.25s ease;
+    }
+    .analysis-box h4 { font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .theory-note-callout {
+      margin: 8px 0; padding: 8px 10px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.10); border-left: 3px solid var(--primary); font-size: 12px;
+    }
+    .distractor-item {
+      margin-top: 6px; padding: 6px 8px; border-radius: 10px;
+      background: rgba(148, 163, 184, 0.08); font-size: 12px;
+    }
+    .review-theory-btn {
+      margin-top: 10px; display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 12px; font-size: 12px; font-weight: 700;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.20), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.45); color: var(--text);
+      transition: transform 0.15s ease;
+    }
+    .review-theory-btn:active { transform: scale(0.95); }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute; width: 7px; height: 7px; border-radius: 50%;
+      pointer-events: none; animation: sparkleBurst 0.72s ease-out forwards; z-index: 5;
+    }
+    @keyframes sparkleBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    /* Backup */
+    .backup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-block {
+      padding: 12px 10px; border-radius: 14px; font-size: 12.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      border: 1px solid var(--border-strong); background: var(--surface-elevated);
+      transition: transform 0.15s ease;
+    }
+    .btn-block:active { transform: scale(0.96); }
+    .btn-block.export {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.22));
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      z-index: 90; padding: 9px 16px; border-radius: 999px;
+      background: var(--surface-solid); border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card); font-size: 12.5px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--text-muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">AE</div>
+        <div class="brand-text">
+          <h1>AL Econ Master</h1>
+          <span>2027 A/L Commerce • Ch 01</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="status-pill" id="syncPill" title="GitHub Sync Status">
+          <span class="status-dot" id="syncDot"></span>
+          <span id="syncText">Loading</span>
+        </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle Light/Dark Mode" title="Theme Toggle">🌙</button>
+      </div>
+    </header>
+
+    <!-- ================= HOME TAB ================= -->
+    <main id="tab-home" class="tab-view active">
+      <section class="card">
+        <div class="hero-grid">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 140 140">
+              <circle class="ring-bg" cx="70" cy="70" r="58" stroke-width="10" />
+              <circle id="ringTheory" class="ring-progress" cx="70" cy="70" r="58" stroke-width="10"
+                      stroke="url(#gradTheory)" stroke-dasharray="364.42" stroke-dashoffset="364.42" />
+              <circle class="ring-bg" cx="70" cy="70" r="43" stroke-width="9" />
+              <circle id="ringMcq" class="ring-progress" cx="70" cy="70" r="43" stroke-width="9"
+                      stroke="url(#gradMcq)" stroke-dasharray="270.18" stroke-dashoffset="270.18" />
+              <defs>
+                <linearGradient id="gradTheory" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#8b5cf6" />
+                </linearGradient>
+                <linearGradient id="gradMcq" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="100%" stop-color="#34d399" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="ring-center">
+              <strong id="overallPct">0%</strong>
+              <span>Mastery</span>
+            </div>
+          </div>
+
+          <div class="hero-info">
+            <h2>සුභ අධ්‍යයනයක්! 👋</h2>
+            <p>පළමු පාඩමේ Theory (1.1–1.9) සහ 2021–2026 Past Paper MCQs ඔබේ ප්‍රගතිය මෙහිදී සජීවීව පෙන්වයි.</p>
+            <div class="hero-legend">
+              <div class="legend-item">
+                <span class="legend-dot" style="background:#38bdf8"></span>
+                <span>Theory: <strong id="theoryStatText">0/0</strong></span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot" style="background:#10b981"></span>
+                <span>MCQs: <strong id="mcqStatText">0/0</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="streak-header">
+          <div class="streak-count">
+            <div class="streak-fire">🔥</div>
+            <div>
+              <div style="font-size:15px;font-weight:800;"><span id="streakNum">1</span> Day Streak</div>
+              <div style="font-size:11px;color:var(--text-muted);">අද දවසත් ඉලක්කය සම්පූර්ණ කරන්න</div>
+            </div>
+          </div>
+          <span class="pill-tag amber" id="todayStatusBadge">Active</span>
+        </div>
+        <div class="week-dots" id="weekDots"></div>
+      </section>
+
+      <section class="quick-grid">
+        <button class="action-card continue" id="continueCard">
+          <span class="pill-tag blue">▶ Continue Learning</span>
+          <div>
+            <h3 id="continueTitle">පාඩම 01: ආර්ථික විද්‍යාවට හැඳින්වීම</h3>
+            <p id="continueSub">අවසන් වරට නතර කළ තැනින් ඉදිරියට යන්න</p>
+          </div>
+        </button>
+
+        <button class="action-card weak" id="weakSpotCard">
+          <span class="pill-tag red">⚠ Weak Spot Alert</span>
+          <div>
+            <h3 id="weakSpotTitle">තවම වැරදි වර්ෂයක් නැත</h3>
+            <p id="weakSpotSub">MCQs කරලා බලන්න — වැඩිපුරම වැරදුණු වර්ෂය මෙහි පෙන්වයි</p>
+          </div>
+        </button>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <span>📚 A/L Economics Chapters</span>
+          <span class="muted">12 Units</span>
+        </div>
+        <div class="chapter-grid" id="chapterGrid"></div>
+      </section>
+    </main>
+
+    <!-- ================= THEORY TAB ================= -->
+    <main id="tab-theory" class="tab-view">
+      <div class="segmented">
+        <button class="seg-btn active" data-subtab="notes">📖 Notes</button>
+        <button class="seg-btn" data-subtab="flashcards">🗂 Flashcards</button>
+        <button class="seg-btn" data-subtab="diagrams">📈 Diagrams</button>
+      </div>
+
+      <!-- NOTES SUBTAB -->
+      <div id="subtab-notes">
+        <!-- Pinned Overview / Syllabus Target Banner -->
+        <div class="overview-banner" id="overviewBanner">
+          <div class="overview-banner-head" id="overviewToggle">
+            <div>
+              <span class="pill-tag blue" style="margin-bottom:4px;">📌 Overview / Syllabus Target</span>
+              <h3 id="overviewTitle">පාඩමේ හැඳින්වීම & 2027 විභාග ඉලක්කය</h3>
+            </div>
+            <span class="accordion-chevron" id="overviewChevron">▼</span>
+          </div>
+          <div class="overview-banner-body" id="overviewBody">
+            2027 A/L ආර්ථික විද්‍යාව පළමු පාඩමෙන් (1.1–1.9) බහුවරණ ප්‍රශ්න 1–4 දක්වා නිතිපතා ප්‍රශ්න ඇසේ. මූලික සංකල්ප, ආවස්ථික පිරිවැය, PPC වක්‍රය සහ ආර්ථික පද්ධති ගැඹුරින් ආවරණය කරන්න.
+          </div>
+        </div>
+
+        <!-- Today's Target -->
+        <div class="target-banner" id="todayTargetBanner">
+          <div>
+            <strong>🎯 Today's Target:</strong> <span id="todayTargetText">1.1 + 1.2</span>
+          </div>
+          <button class="btn-pill" id="jumpTodayTargetBtn">Start →</button>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="theorySearch" placeholder="සංකල්ප සොයන්න (Search concepts)..." />
+        </div>
+
+        <!-- Quick Jump Strip (1.1 - 1.9) -->
+        <div class="chips-row" id="quickJumpStrip"></div>
+
+        <!-- Filter & Global Short/Full Mode -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+          <div class="chips-row" id="theoryFilters" style="margin-bottom:0;padding-bottom:0;flex:1;">
+            <button class="chip active" data-filter="all">සියල්ල</button>
+            <button class="chip" data-filter="unlearned">ඉගෙනගැනීමට</button>
+            <button class="chip" data-filter="learned">✓ ඉගෙනගත්තා</button>
+            <button class="chip star" data-filter="starred">⭐ Saved</button>
+          </div>
+          <div class="mode-toggle" id="globalViewMode" title="Default View Mode">
+            <button data-mode="short">Short</button>
+            <button data-mode="full" class="active">Full</button>
+          </div>
+        </div>
+
+        <!-- Topic Hub Cards (1.1 - 1.9) -->
+        <div class="topic-hub-grid" id="topicHubGrid"></div>
+
+        <!-- Collapsible Section Accordions -->
+        <div id="sectionsAccordionWrap"></div>
+      </div>
+
+      <!-- FLASHCARDS SUBTAB -->
+      <div id="subtab-flashcards" style="display:none;">
+        <div class="card" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:13.5px;">3D Spaced Repetition</strong>
+            <div style="font-size:11px;color:var(--text-muted);" id="flashMeta">Card 1 / 1</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-pill" id="flashStarFilter">⭐ Starred</button>
+            <button class="btn-pill" id="flashShuffle">🔀 Shuffle</button>
+          </div>
+        </div>
+
+        <!-- Flashcard 1.x Section Filter -->
+        <div class="chips-row" id="flashSectionChips"></div>
+
+        <div class="flash-stage">
+          <div class="flash-card" id="flashCard">
+            <div class="flash-face flash-front">
+              <span class="pill-tag blue" id="fcSection" style="margin-bottom:10px;">Section</span>
+              <h3 id="fcFrontTitle">Loading...</h3>
+              <div class="flash-hint">පිළිතුර බලන්න කාඩ්පත tap කරන්න ↻</div>
+            </div>
+            <div class="flash-face flash-back">
+              <span class="pill-tag green" style="margin-bottom:8px;">නිර්වචනය සහ කරුණු</span>
+              <div id="fcBackDef" style="font-size:13.5px;font-weight:600;margin-bottom:10px;"></div>
+              <div id="fcBackNotes" style="font-size:12.5px;color:var(--text-muted);width:100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="srs-buttons">
+          <button class="srs-btn hard" data-srs="hard">😓 අමාරුයි<span>10 min</span></button>
+          <button class="srs-btn good" data-srs="good">🤔 හරි<span>1 day</span></button>
+          <button class="srs-btn easy" data-srs="easy">😎 ලේසියි<span>4 days</span></button>
+        </div>
+      </div>
+
+      <!-- DIAGRAMS SUBTAB -->
+      <div id="subtab-diagrams" style="display:none;">
+        <section class="diagram-card" style="border-color:rgba(56,189,248,0.4);">
+          <div class="section-title">
+            <span>🎮 Interactive 2026 Q03 PPC Simulator</span>
+            <span class="pill-tag blue">Live</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
+            X භාණ්ඩය නිෂ්පාදනය වැඩි කරන විට Y භාණ්ඩය කැප කිරීමට සිදුවන ආවස්ථික පිරිවැය (Increasing Opportunity Cost) සජීවීව බලන්න.
+          </p>
+          <div class="diagram-svg-box">
+            <svg id="simSvg" viewBox="0 0 320 220">
+              <line x1="42" y1="188" x2="296" y2="188" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" />
+              <line x1="42" y1="188" x2="42" y2="20" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" />
+              <text x="276" y="206" fill="currentColor" font-size="11" font-weight="700">Good X</text>
+              <text x="12" y="26" fill="currentColor" font-size="11" font-weight="700">Y</text>
+              <path id="simCurve" d="M 42 36 Q 210 42 268 188" fill="none" stroke="#38bdf8" stroke-width="3.5" />
+              <line id="simProjX" x1="150" y1="188" x2="150" y2="80" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1.5" />
+              <line id="simProjY" x1="42" y1="80" x2="150" y2="80" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1.5" />
+              <circle id="simPoint" cx="150" cy="80" r="7" fill="#f59e0b" stroke="#fff" stroke-width="2" />
+              <text id="simPointLabel" x="160" y="74" fill="#f59e0b" font-size="11" font-weight="700">P(5, 86.6)</text>
+              <circle cx="242" cy="56" r="4" fill="#f43f5e" />
+              <text x="249" y="60" fill="#f43f5e" font-size="9.5" font-weight="700">U (නොළඟා)</text>
+            </svg>
+          </div>
+          <div class="sim-slider-row">
+            <label><span>X භාණ්ඩ ප්‍රමාණය</span><span id="simXLabel">50%</span></label>
+            <input type="range" id="simSliderX" min="0" max="100" value="50" />
+          </div>
+          <div class="sim-slider-row">
+            <label><span>සම්පත් / තාක්ෂණ මට්ටම (Shift)</span><span id="simShiftLabel">100%</span></label>
+            <input type="range" id="simSliderShift" min="75" max="115" value="100" />
+          </div>
+          <div class="sim-metrics">
+            <div class="sim-metric"><strong id="simValX">5.0</strong><span>Good X</span></div>
+            <div class="sim-metric"><strong id="simValY">8.7</strong><span>Good Y</span></div>
+            <div class="sim-metric"><strong id="simOppCost">0.58</strong><span>MOC (ΔY/ΔX)</span></div>
+          </div>
+        </section>
+
+        <section class="diagram-card">
+          <div class="section-title"><span>1. අවතල PPC වක්‍රය (වැඩිවන ආවස්ථික පිරිවැය)</span></div>
+          <div class="diagram-svg-box">
+            <svg viewBox="0 0 320 200">
+              <line x1="40" y1="172" x2="290" y2="172" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" />
+              <line x1="40" y1="172" x2="40" y2="20" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" />
+              <path d="M 40 34 Q 205 42 260 172" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="3" />
+              <circle cx="96" cy="52" r="4.5" fill="#10b981" /><text x="104" y="49" fill="#10b981" font-size="11" font-weight="700">A</text>
+              <circle cx="170" cy="84" r="4.5" fill="#10b981" /><text x="178" y="81" fill="#10b981" font-size="11" font-weight="700">B</text>
+              <circle cx="228" cy="128" r="4.5" fill="#10b981" /><text x="236" y="126" fill="#10b981" font-size="11" font-weight="700">C</text>
+              <text x="12" y="28" fill="currentColor" font-size="11" font-weight="700">Y</text>
+              <text x="274" y="189" fill="currentColor" font-size="11" font-weight="700">X</text>
+            </svg>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);">සම්පත් විශේෂිත වීම නිසා A → B → C ගමන් කරන විට X ඒකකයක් සඳහා කැප කරන Y ප්‍රමාණය ක්‍රමයෙන් වැඩි වේ.</p>
+        </section>
+
+        <section class="diagram-card">
+          <div class="section-title"><span>2. සරල රේඛීය PPC (ස්ථාවර ආවස්ථික පිරිවැය)</span></div>
+          <div class="diagram-svg-box">
+            <svg viewBox="0 0 320 200">
+              <line x1="40" y1="172" x2="290" y2="172" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" />
+              <line x1="40" y1="172" x2="40" y2="20" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" />
+              <line x1="40" y1="36" x2="255" y2="172" stroke="#a78bfa" stroke-width="3" />
+              <text x="148" y="96" fill="#a78bfa" font-size="11" font-weight="700">Constant MOC</text>
+              <text x="12" y="28" fill="currentColor" font-size="11" font-weight="700">Y</text>
+              <text x="274" y="189" fill="currentColor" font-size="11" font-weight="700">X</text>
+            </svg>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);">සියලු සම්පත් භාණ්ඩ දෙකටම සමානව කාර්යක්ෂමව භාවිත කළ හැකි විට ආවස්ථික පිරිවැය ස්ථාවර වේ.</p>
+        </section>
+
+        <section class="diagram-card">
+          <div class="section-title"><span>3. PPC විස්ථාපනය (ආර්ථික වර්ධනය / පසුබෑම)</span></div>
+          <div class="diagram-svg-box">
+            <svg viewBox="0 0 320 200">
+              <line x1="40" y1="172" x2="290" y2="172" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" />
+              <line x1="40" y1="172" x2="40" y2="20" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" />
+              <path d="M 40 72 Q 145 78 190 172" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="5 4" />
+              <path d="M 40 50 Q 175 56 230 172" fill="none" stroke="#38bdf8" stroke-width="3" />
+              <path d="M 40 28 Q 205 34 268 172" fill="none" stroke="#10b981" stroke-width="3" />
+              <text x="195" y="160" fill="#f43f5e" font-size="10" font-weight="700">Inward</text>
+              <text x="234" y="138" fill="#10b981" font-size="10" font-weight="700">Outward ↗</text>
+              <text x="12" y="28" fill="currentColor" font-size="11" font-weight="700">Y</text>
+              <text x="274" y="189" fill="currentColor" font-size="11" font-weight="700">X</text>
+            </svg>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);">සම්පත් ප්‍රමාණය/ගුණාත්මකභාවය හෝ තාක්ෂණය දියුණු වීම → Outward Shift. ආපදා/සම්පත් හායනය → Inward Shift.</p>
+        </section>
+
+        <section class="diagram-card">
+          <div class="section-title"><span>4. කාර්යක්ෂමතාව, අකාර්යක්ෂමතාව සහ නොළඟා විය හැකි ලක්ෂ්‍ය</span></div>
+          <div class="diagram-svg-box">
+            <svg viewBox="0 0 320 200">
+              <line x1="40" y1="172" x2="290" y2="172" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" />
+              <line x1="40" y1="172" x2="40" y2="20" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" />
+              <path d="M 40 36 Q 205 42 260 172" fill="none" stroke="#38bdf8" stroke-width="3" />
+              <circle cx="155" cy="75" r="5" fill="#10b981" /><text x="163" y="72" fill="#10b981" font-size="10.5" font-weight="700">E (කාර්යක්ෂම)</text>
+              <circle cx="105" cy="128" r="5" fill="#f59e0b" /><text x="64" y="146" fill="#f59e0b" font-size="10.5" font-weight="700">I (අකාර්යක්ෂම)</text>
+              <circle cx="228" cy="54" r="5" fill="#f43f5e" /><text x="200" y="42" fill="#f43f5e" font-size="10.5" font-weight="700">U (නොළඟා)</text>
+              <text x="12" y="28" fill="currentColor" font-size="11" font-weight="700">Y</text>
+              <text x="274" y="189" fill="currentColor" font-size="11" font-weight="700">X</text>
+            </svg>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);">වක්‍රය මත (E): පූර්ණ සේවා නියුක්තිය. වක්‍රය ඇතුළත (I): සම්පත් ඌන භාවිතය. පිටත (U): වත්මන් සම්පත්වලින් ලඟා විය නොහැක.</p>
+        </section>
+      </div>
+    </main>
+
+    <!-- ================= MCQS TAB ================= -->
+    <main id="tab-mcqs" class="tab-view">
+      <div class="timer-bar">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="timer-display" id="timerDisplay">00:00</span>
+          <button class="btn-pill" id="timerToggle">▶ Start</button>
+          <button class="btn-pill" id="timerReset">↺</button>
+        </div>
+        <button class="btn-pill primary" id="focusToggle">🎯 Focus Mode</button>
+      </div>
+
+      <div class="mcq-filters-wrap">
+        <div class="chips-row" id="mcqYearChips"></div>
+        <div class="chips-row" id="mcqCompChips"></div>
+        <div class="chips-row">
+          <button class="chip danger" id="filterWrongBtn">✗ වැරදුණු MCQs</button>
+          <button class="chip star" id="filterSavedMcqBtn">⭐ Saved</button>
+          <button class="chip" id="resetMcqAnswersBtn">↻ Reset Answers</button>
+        </div>
+      </div>
+
+      <div id="mcqsList"></div>
+    </main>
+
+    <!-- ================= SAVED TAB ================= -->
+    <main id="tab-saved" class="tab-view">
+      <section class="card">
+        <div class="section-title">
+          <span>🛡️ Data Safety — Backup & Restore</span>
+          <span class="muted">localStorage</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+          ඔබේ Learned concepts, Star bookmarks, Flashcard intervals සහ MCQ history නැති නොවෙන්න JSON file එකක් විදිහට backup කර තියාගන්න.
+        </p>
+        <div class="backup-actions">
+          <button class="btn-block export" id="exportBtn">⬇ Export JSON</button>
+          <label class="btn-block" style="cursor:pointer;">
+            ⬆ Import JSON
+            <input type="file" id="importInput" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+      </section>
+
+      <div class="segmented">
+        <button class="seg-btn active" data-saved="theory">⭐ Theory (<span id="savedTheoryCount">0</span>)</button>
+        <button class="seg-btn" data-saved="mcqs">⭐ MCQs (<span id="savedMcqCount">0</span>)</button>
+        <button class="seg-btn" data-saved="wrong">✗ වැරදුණු (<span id="wrongMcqCount">0</span>)</button>
+      </div>
+
+      <div id="savedList"></div>
+    </main>
+  </div>
+
+  <!-- FLOATING BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <button class="nav-item active" data-tab="home">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" data-tab="theory">
+      <span class="nav-icon">📖</span>
+      <span>Theory</span>
+    </button>
+    <button class="nav-item" data-tab="mcqs">
+      <span class="nav-icon">📝</span>
+      <span>MCQs</span>
+    </button>
+    <button class="nav-item" data-tab="saved">
+      <span class="nav-icon">⭐</span>
+      <span>Saved</span>
+      <span class="nav-badge" id="savedBadge">0</span>
+    </button>
+  </nav>
+
+  <script>
+    (() => {
+      const REPO_RAW = 'https://raw.githubusercontent.com/bandaraharshana760-dev/AL_Econ_Master/main/output';
+      const STORAGE_KEY = 'al_econ_master_v2_state';
+
+      const CHAPTERS = [
+        { id: '01', title: 'ආර්ථික විද්‍යාවට හැඳින්වීම', live: true },
+        { id: '02', title: 'ඉල්ලුම, සැපයුම සහ වෙළඳපොළ', live: false },
+        { id: '03', title: 'රජයේ මැදිහත්වීම', live: false },
+        { id: '04', title: 'නිෂ්පාදන පිරිවැය සහ ආදායම', live: false },
+        { id: '05', title: 'වෙළඳපොළ ව්‍යුහයන්', live: false },
+        { id: '06', title: 'ජාතික ගිණුම්කරණය', live: false },
+        { id: '07', title: 'සමස්ත ආර්ථික සමතුලිතය', live: false },
+        { id: '08', title: 'මුදල්, බැංකු සහ මිල මට්ටම', live: false },
+        { id: '09', title: 'විදේශ වෙළඳාම සහ විනිමය', live: false },
+        { id: '10', title: 'රාජ්‍ය මූල්‍ය ප්‍රතිපත්තිය', live: false },
+        { id: '11', title: 'ආර්ථික වර්ධනය සහ සංවර්ධනය', live: false },
+        { id: '12', title: 'ශ්‍රී ලංකා ආර්ථිකය', live: false }
+      ];
+
+      // Micro-sprint questions by section code (1.1 - 1.9)
+      const MICRO_SPRINTS = {
+        '1.1': { q: 'හිඟකම (Scarcity) යනු දිළිඳු රටවලට පමණක් බලපාන නිරපේක්ෂ ගැටලුවකි.', opts: ['සත්‍යයි', 'අසත්‍යයි'], ans: 'අසත්‍යයි', exp: 'හිඟකම සාපේක්ෂ සංකල්පයක් වන අතර ධනවත්/දිළිඳු සියලු රටවලට පොදුය.' },
+        '1.2': { q: 'ආර්ථික ප්‍රකාශනයක් සත්‍ය ද අසත්‍ය ද යන්න දත්ත මගින් පරීක්ෂා කළ හැකි නම් එය කුමක්ද?', opts: ['සාධනීය (Positive)', 'ප්‍රතිමානක (Normative)'], ans: 'සාධනීය (Positive)', exp: 'සාධනීය ප්‍රකාශන කරුණු/දත්ත මත සත්‍යාපනය කළ හැකිය.' },
+        '1.3': { q: 'යම් තේරීමක් කිරීමේදී ආවස්ථික පිරිවැය ලෙස ගන්නේ සියලුම විකල්පවල එකතුවයි.', opts: ['සත්‍යයි', 'අසත්‍යයි'], ans: 'අසත්‍යයි', exp: 'කැප කරන ලද "ඊළඟ හොඳම විකල්පයේ" වටිනාකම පමණක් ගනී.' },
+        '1.4': { q: 'අවතල (Concave) PPC වක්‍රයක් පෙන්නුම් කරන්නේ:', opts: ['ස්ථාවර MOC', 'වැඩිවන MOC'], ans: 'වැඩිවන MOC', exp: 'සම්පත් විශේෂිත වීම නිසා අවතල PPC වක්‍රයේ ආවස්ථික පිරිවැය වැඩි වේ.' },
+        '1.5': { q: 'සම්පත් ඌන භාවිතය (විරැකියාව) PPC වක්‍රයට සාපේක්ෂව පිහිටන්නේ කොතැනද?', opts: ['වක්‍රය ඇතුළත', 'වක්‍රය පිටත'], ans: 'වක්‍රය ඇතුළත', exp: 'වක්‍රය ඇතුළත ලක්ෂ්‍ය අකාර්යක්ෂම නිෂ්පාදනයක් පෙන්වයි.' },
+        '1.6': { q: 'ආර්ථික වර්ධනයක් නිසා PPC වක්‍රය කුමන දිශාවට විස්ථාපනය වේද?', opts: ['ඇතුළට (Inward)', 'පිටතට (Outward)'], ans: 'පිටතට (Outward)', exp: 'සම්පත් හෝ තාක්ෂණය දියුණු වූ විට PPC පිටතට විස්ථාපනය වේ.' },
+        '1.7': { q: 'නිෂ්පාදනය කළ යුත්තේ කුමක්ද? යන්න මූලික ආර්ථික ප්‍රශ්නයකි.', opts: ['සත්‍යයි', 'අසත්‍යයි'], ans: 'සත්‍යයි', exp: 'කුමක්ද, කෙසේද, කා සඳහාද යනු මූලික ආර්ථික ප්‍රශ්න 3යි.' },
+        '1.8': { q: 'වෙළඳපොළ ආර්ථිකයක සම්පත් බෙදා හැරීමේ ප්‍රධාන යාන්ත්‍රණය කුමක්ද?', opts: ['මිල යාන්ත්‍රණය', 'මධ්‍යම සැලසුම'], ans: 'මිල යාන්ත්‍රණය', exp: 'ඉල්ලුම හා සැපයුම මගින් තීරණය වන මිල යාන්ත්‍රණය.' },
+        '1.9': { q: 'ශ්‍රී ලංකාව අනුගමනය කරන්නේ මිශ්‍ර ආර්ථික පද්ධතියකි.', opts: ['සත්‍යයි', 'අසත්‍යයි'], ans: 'සත්‍යයි', exp: 'පෞද්ගලික සහ රාජ්‍ය අංශ දෙකම ක්‍රියාත්මක වන මිශ්‍ර ආර්ථිකයකි.' }
+      };
+
+      const FALLBACK_THEORY = {
+        chapter: 1,
+        title: 'ආර්ථික විද්‍යාවට හැඳින්වීම',
+        sections: [
+          {
+            title: '1.0 පාඩමේ හැඳින්වීම / 2027 විභාග ඉලක්කය',
+            concepts: [
+              {
+                id: 'meta_01',
+                title: 'පාඩමේ හැඳින්වීම & 2027 විභාග ඉලක්කය',
+                definition: '2027 A/L ආර්ථික විද්‍යාව පළමු පාඩමෙන් බහුවරණ ප්‍රශ්න 1–4 දක්වා නිතිපතා ප්‍රශ්න ඇසේ. හිඟකම, ආවස්ථික පිරිවැය, සාධනීය/ප්‍රතිමානක ප්‍රකාශන සහ PPC වක්‍රය අනිවාර්යයෙන්ම ප්‍රගුණ කරන්න.'
+              }
+            ]
+          },
+          {
+            title: '1.1 මූලික ආර්ථික ගැටලුව',
+            concepts: [
+              {
+                id: 'c1_1',
+                title: 'හිඟකම (Scarcity)',
+                definition: 'සීමිත සම්පත් හමුවේ අසීමිත මිනිස් අවශ්‍යතා සහ වුවමනා සපුරාගැනීමට ඇති නොහැකියාවයි.',
+                detailed_notes: '• හිඟකම යනු සාපේක්ෂ සංකල්පයකි.\n• ආර්ථික භාණ්ඩවලට ආවස්ථික පිරිවැයක් පවතී.\n• නිදහස් භාණ්ඩවලට ආවස්ථික පිරිවැය ශූන්‍ය වේ.',
+                examples: 'ඉඩම්, ශ්‍රමය, ප්‍රාග්ධනය සහ කාලය සීමිත වීම නිසා පාරිභෝගිකයන්ට තේරීම් කිරීමට සිදු වේ.',
+                exam_trap: 'මිල වැඩි වීම හිඟකමට හේතුව නොව, හිඟකමේ ප්‍රතිඵලයකි.'
+              },
+              {
+                id: 'c1_2',
+                title: 'ආවස්ථික පිරිවැය (Opportunity Cost)',
+                definition: 'යම් තේරීමක් සිදු කිරීමේදී කැප කරන ලද ඊළඟ හොඳම විකල්පයේ වටිනාකමයි.',
+                detailed_notes: '• තීරණයක් ගැනීමේදී සලකන්නේ ඊළඟ හොඳම විකල්පය පමණි.\n• සියලු විකල්පවල එකතුව නොවේ.\n• කාලයට හා සම්පත්වලට විකල්ප ප්‍රයෝජන ඇති විට පමණක් පවතී.',
+                examples: 'පැය 2ක් රැකියාවක් (රු. 1,000) කරනවා වෙනුවට පාඩම් කිරීම තෝරා ගන්නේ නම් ආවස්ථික පිරිවැය රු. 1,000කි.',
+                exam_trap: 'විකල්ප 3ක් ඇති විට, දෙකේම එකතුව නොව දෙවැනියට හොඳම එක පමණක් ගන්න!'
+              }
+            ]
+          },
+          {
+            title: '1.2 ආර්ථික ප්‍රකාශන සහ PPC',
+            concepts: [
+              {
+                id: 'c1_3',
+                title: 'සාධනීය සහ ප්‍රතිමානක ප්‍රකාශන',
+                definition: 'සාධනීය (Positive) ප්‍රකාශන දත්ත මගින් සත්‍යාපනය කළ හැක. ප්‍රතිමානක (Normative) ප්‍රකාශන අගය විනිශ්චයන් මත පදනම් වේ.',
+                detailed_notes: '• සාධනීය ප්‍රකාශනයක් වැරදි විය හැක (False Positive), නමුත් එය පරීක්ෂා කළ හැක.\n• "විය යුතුයි", "සාධාරණයි", "හොඳයි" වැනි වචන ප්‍රතිමානක ප්‍රකාශනවල යෙදේ.',
+                examples: 'සාධනීය: උද්ධමනය වැඩි වීම නිසා පොලී අනුපාත ඉහළ ගොස් ඇත.\nප්‍රතිමානක: රජය ආහාර සහනාධාර ලබා දිය යුතුය.',
+                exam_trap: 'වැරදි කරුණක් වුවත් එය දත්ත මගින් පරීක්ෂා කළ හැකි නම් එය සාධනීය ප්‍රකාශනයකි!'
+              },
+              {
+                id: 'c1_4',
+                title: 'නිෂ්පාදන හැකියා වක්‍රය (PPC)',
+                definition: 'දෙන ලද සම්පත් ප්‍රමාණයකින් හා ස්ථාවර තාක්ෂණයක් යටතේ කාර්යක්ෂමව නිපදවිය හැකි භාණ්ඩ දෙකක උපරිම සංයෝජන දක්වන වක්‍රයයි.',
+                detailed_notes: '• PPC අවතල (Concave) වීමට හේතුව වැඩිවන ආවස්ථික පිරිවැයයි.\n• සම්පත් විශේෂිත වීම මීට මූලික හේතුවකි.',
+                examples: 'වක්‍රය මත ලක්ෂ්‍ය කාර්යක්ෂම වන අතර පිටතින් පිහිටි ලක්ෂ්‍ය නොළඟා විය හැකිය.',
+                exam_trap: 'වක්‍රය මත ගමන් කිරීමෙන් PPC විස්ථාපනය නොවේ!'
+              }
+            ]
+          }
+        ]
+      };
+
+      const FALLBACK_MCQS = [
+        {
+          id: 'm2024_01',
+          year: '2024',
+          number: 1,
+          competency: '1.1 හිඟකම සහ තේරීම',
+          question: 'ආර්ථික විද්‍යාවේ මූලික ගැටලුව වන "හිඟකම" පිළිබඳව පහත සඳහන් ප්‍රකාශ අතුරින් නිවැරදි ප්‍රකාශය තෝරන්න.',
+          options: [
+            'දිළිඳු රටවලට පමණක් බලපාන ගැටලුවකි.',
+            'භාණ්ඩවල මිල ඉහළ යාම හිඟකමට එකම හේතුවයි.',
+            'සීමිත සම්පත්වලට සාපේක්ෂව අසීමිත වුවමනා පැවතීම නිසා ඇතිවේ.',
+            'නිදහස් භාණ්ඩ සඳහා ද ආවස්ථික පිරිවැයක් පවතී.',
+            'තාක්ෂණික දියුණුවත් සමඟ හිඟකම සම්පූර්ණයෙන්ම තුරන් වේ.'
+          ],
+          correct: [3],
+          theory_note: 'හිඟකම යනු සාපේක්ෂ සංකල්පයකි. සීමිත සම්පත් සහ අසීමිත වුවමනා නිසා සෑම සමාජයකම තේරීම් කිරීමට සිදුවේ.',
+          explanation: 'සම්පත් සීමිත වීමත් මිනිස් වුවමනා අසීමිත වීමත් නිසා එය සියලුම සමාජවල පවතී.',
+          distractor_analysis: {
+            1: 'ධනවත් රටවලට ද හිඟකම පොදුය.',
+            2: 'මිල ඉහළ යාම හිඟකමේ ප්‍රතිඵලයක් මිස එකම හේතුව නොවේ.',
+            4: 'නිදහස් භාණ්ඩවලට ආවස්ථික පිරිවැය ශූන්‍ය වේ.',
+            5: 'තාක්ෂණය දියුණු වුවත් අසීමිත වුවමනා නිසා හිඟකම සම්පූර්ණයෙන් තුරන් නොවේ.'
+          }
+        },
+        {
+          id: 'm2025_02',
+          year: '2025',
+          number: 2,
+          competency: '1.2 ආර්ථික ප්‍රකාශන',
+          question: 'පහත සඳහන් ප්‍රකාශ අතුරින් සාධනීය (Positive) ආර්ථික ප්‍රකාශනයක් ලෙස සැලකිය හැක්කේ කුමක්ද?',
+          options: [
+            'රජය අධ්‍යාපනය සඳහා වැඩි මුදලක් වෙන් කළ යුතුය.',
+            'ආදායම් බදු ඉහළ නැංවීම සමාජයට සාධාරණ නොවේ.',
+            'අවම වැටුප් වැඩි කළහොත් විරැකියාව ඉහළ යනු ඇත.',
+            'පාරිභෝගිකයන් ආරක්ෂා කිරීම සඳහා මිල පාලනයක් අවශ්‍යයි.',
+            'දුප්පත්කම අවම කිරීම ආර්ථිකයේ ප්‍රධානම අරමුණ විය යුතුය.'
+          ],
+          correct: [3],
+          theory_note: 'Positive statements examine "what is" and are testable against facts.',
+          explanation: 'හේතු-ඵල සම්බන්ධතාවක් පවතින අතර දත්ත මගින් සත්‍ය ද අසත්‍ය ද යන්න සත්‍යාපනය කළ හැකි බැවින් (3) සාධනීය ප්‍රකාශනයකි.',
+          distractor_analysis: {
+            1: '"කළ යුතුය" යන්න අගය විනිශ්චයකි (Normative).',
+            2: '"සාධාරණ නොවේ" යන්න අගය විනිශ්චයකි.',
+            4: '"අවශ්‍යයි" යන්න ප්‍රතිමානක අදහසකි.',
+            5: '"විය යුතුය" යන්න ප්‍රතිමානක ප්‍රකාශනයකි.'
+          }
+        },
+        {
+          id: 'm2026_03',
+          year: '2026',
+          number: 3,
+          competency: '1.2 PPC සහ ආවස්ථික පිරිවැය',
+          question: 'අවතල නිෂ්පාදන හැකියා වක්‍රයක් (PPC) මත එක් ලක්ෂ්‍යයක සිට තවත් ලක්ෂ්‍යයකට ගමන් කරන විට නිවැරදි වන්නේ කුමක්ද? (Dual Answer උදාහරණය)',
+          options: [
+            'සම්පත් විශේෂිත වීම නිසා ආවස්ථික පිරිවැය වැඩි වේ.',
+            'සමස්ත ආර්ථිකයම පිටතට විස්ථාපනය වේ.',
+            'නිෂ්පාදනය කරන එක් භාණ්ඩයක් වැඩි කරන විට අනෙක් භාණ්ඩය කැප කිරීමට සිදුවේ.',
+            'ආවස්ථික පිරිවැය ශූන්‍ය වේ.',
+            'සම්පත් ඌන භාවිතයක් පෙන්නුම් කරයි.'
+          ],
+          correct: [1, 3],
+          theory_note: 'PPC මත චලනය වීමෙන් ආවස්ථික පිරිවැය (MOC) නිරූපණය වේ.',
+          explanation: 'Dual-Answer Support! මෙහි (1) සහ (3) යන දෙකම නිවැරදි පිළිතුරු ලෙස පිළිගැනේ.',
+          distractor_analysis: {
+            2: 'වක්‍රය මත ගමන් කිරීමෙන් වක්‍රය විස්ථාපනය නොවේ.',
+            4: 'සම්පත් කාර්යක්ෂමව යොදවා ඇති විට ආවස්ථික පිරිවැය ධනාත්මක වේ.',
+            5: 'වක්‍රය මත සියලු ලක්ෂ්‍ය කාර්යක්ෂමය.'
+          }
+        }
+      ];
+
+      // Persistent State (compatible with existing localStorage schema)
+      const defaultState = {
+        theme: 'dark',
+        learnedConcepts: [],
+        starredConcepts: [],
+        starredMcqs: [],
+        mcqAnswers: {},
+        srs: {},
+        streak: { count: 1, lastDate: '', days: [] },
+        lastTab: 'home',
+        lastConceptTitle: 'පාඩම 01: ආර්ථික විද්‍යාවට හැඳින්වීම',
+        viewMode: 'full',
+        sprintDone: {}
+      };
+
+      let state = loadState();
+      let sections = [];       // [{ code: '1.1', title: '1.1 ...', concepts: [...] }]
+      let concepts = [];       // flat non-meta concepts
+      let overviewItems = [];  // pinned meta/intro items
+      let mcqs = [];
+      let currentTab = 'home';
+      let theorySubtab = 'notes';
+      let theoryFilter = 'all';
+      let activeSectionCode = 'all';
+      let openSections = new Set();
+      let savedSubtab = 'theory';
+      let mcqFilterYear = 'All';
+      let mcqFilterComp = 'All';
+      let mcqOnlyWrong = false;
+      let mcqOnlySaved = false;
+      let flashDeck = [];
+      let flashIndex = 0;
+      let flashStarOnly = false;
+      let flashSectionFilter = 'all';
+      let timerSec = 0;
+      let timerId = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+        } catch {
+          return structuredClone(defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn('Storage save failed', e);
+        }
+        updateBadgesAndHome();
+      }
+
+      function haptic(ms = 12) {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(ms); } catch {}
+        }
+      }
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function todayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function recordActivity() {
+        const tk = todayKey();
+        if (!state.streak.days.includes(tk)) {
+          state.streak.days.push(tk);
+          if (state.streak.days.length > 30) state.streak.days = state.streak.days.slice(-30);
+        }
+        if (state.streak.lastDate !== tk) {
+          const y = new Date();
+          y.setDate(y.getDate() - 1);
+          const yk = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+          state.streak.count = state.streak.lastDate === yk ? (state.streak.count || 0) + 1 : 1;
+          state.streak.lastDate = tk;
+        }
+        saveState();
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.getElementById('themeToggle').textContent = state.theme === 'dark' ? '🌙' : '☀️';
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0f172a' : '#f1f5f9');
+      }
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        haptic(15);
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      });
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      // Clean text + Markdown/Pipe Table Renderer
+      function formatRichText(raw) {
+        if (!raw) return '';
+        const text = String(raw).trim();
+        const lines = text.split('\n');
+        let html = '';
+        let tableLines = [];
+        let listItems = [];
+
+        const flushTable = () => {
+          if (!tableLines.length) return;
+          const rows = tableLines
+            .filter(l => !/^\s*\|?[\s:-]+\|[\s|:-]+\|?\s*$/.test(l))
+            .map(l => l.replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+          if (rows.length) {
+            html += '<div class="table-wrap"><table class="econ-table"><thead><tr>' +
+              rows[0].map(c => `<th>${escapeHtml(c)}</th>`).join('') +
+              '</tr></thead><tbody>' +
+              rows.slice(1).map(r => '<tr>' + r.map(c => `<td>${escapeHtml(c)}</td>`).join('') + '</tr>').join('') +
+              '</tbody></table></div>';
+          }
+          tableLines = [];
+        };
+
+        const flushList = () => {
+          if (!listItems.length) return;
+          html += '<ul>' + listItems.map(li => `<li>${escapeHtml(li)}</li>`).join('') + '</ul>';
+          listItems = [];
+        };
+
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed) { flushList(); flushTable(); continue; }
+          if (trimmed.includes('|') && trimmed.split('|').length >= 3) {
+            flushList();
+            tableLines.push(trimmed);
+          } else if (/^([•\-\*]|[\d]+[\.\)])\s+/.test(trimmed)) {
+            flushTable();
+            listItems.push(trimmed.replace(/^([•\-\*]|[\d]+[\.\)])\s+/, ''));
+          } else {
+            flushList();
+            flushTable();
+            html += `<p style="margin-bottom:4px;">${escapeHtml(trimmed)}</p>`;
+          }
+        }
+        flushList();
+        flushTable();
+        return html;
+      }
+
+      function extractSectionCode(text, fallbackIdx) {
+        const m = String(text || '').match(/1\.(\d+)/);
+        if (m) return `1.${m[1]}`;
+        return `1.${fallbackIdx + 1}`;
+      }
+
+      function isMetaItem(title, secTitle) {
+        const hay = `${title} ${secTitle}`.toLowerCase();
+        return /පාඩමේ හැඳින්වීම|විභාග ඉලක්ක|syllabus target|overview|1\.0\b|introduction to chapter/.test(hay);
+      }
+
+      function normalizeTheory(data) {
+        overviewItems = [];
+        sections = [];
+        concepts = [];
+        const rawSecs = data?.sections || [];
+        let validSecIdx = 0;
+
+        rawSecs.forEach((sec, si) => {
+          const secTitle = sec.title || `Section ${si + 1}`;
+          const code = extractSectionCode(secTitle, validSecIdx);
+          const secConcepts = [];
+
+          (sec.concepts || []).forEach((c, ci) => {
+            const title = c.title || c.name || 'Concept';
+            const obj = {
+              id: c.id || `c_${si}_${ci}`,
+              sectionCode: code,
+              section: secTitle,
+              title,
+              definition: c.definition || '',
+              detailed_notes: c.detailed_notes || c.notes || '',
+              examples: c.examples || '',
+              exam_trap: c.exam_trap || c.trap || c.warning || ''
+            };
+
+            if (isMetaItem(title, secTitle)) {
+              overviewItems.push(obj);
+            } else {
+              secConcepts.push(obj);
+              concepts.push(obj);
+            }
+          });
+
+          if (secConcepts.length) {
+            sections.push({
+              code,
+              title: secTitle,
+              concepts: secConcepts
+            });
+            validSecIdx++;
+          }
+        });
+
+        // Open first section by default
+        if (sections.length && openSections.size === 0) {
+          openSections.add(sections[0].code);
+        }
+      }
+
+      function normalizeCorrectArray(val) {
+        if (Array.isArray(val)) return val.map(Number).filter(Boolean);
+        if (typeof val === 'number') return [val];
+        if (typeof val === 'string') return val.split(/[\/,;\s]+/).map(s => parseInt(s, 10)).filter(Boolean);
+        return [];
+      }
+
+      function normalizeMcqs(data) {
+        const arr = Array.isArray(data) ? data : (data?.mcqs || data?.questions || []);
+        return arr.map((m, i) => {
+          const comp = m.competency || m.topic || 'General';
+          const secMatch = String(comp).match(/1\.\d+/);
+          return {
+            id: m.id || `m_${m.year || 'x'}_${m.number || i + 1}`,
+            year: String(m.year || 'Other'),
+            number: m.number || i + 1,
+            competency: comp,
+            sectionCode: m.section_code || (secMatch ? secMatch[0] : '1.1'),
+            question: m.question || m.stem || '',
+            options: Array.isArray(m.options) ? m.options : [],
+            correct: normalizeCorrectArray(m.correct ?? m.answer ?? m.answers),
+            theory_note: m.theory_note || '',
+            explanation: m.explanation || m.analysis || '',
+            distractor_analysis: m.distractor_analysis || m.distractors || {}
+          };
+        });
+      }
+
+      async function loadData() {
+        const dot = document.getElementById('syncDot');
+        const txt = document.getElementById('syncText');
+        let gotLive = false;
+
+        try {
+          const [tRes, mRes] = await Promise.allSettled([
+            fetch(`${REPO_RAW}/chapter_01.json`, { cache: 'no-store' }),
+            fetch(`${REPO_RAW}/ch01_mcqs.json`, { cache: 'no-store' })
+          ]);
+
+          if (tRes.status === 'fulfilled' && tRes.value.ok) {
+            const tj = await tRes.value.json();
+            normalizeTheory(tj);
+            if (concepts.length) gotLive = true;
+          }
+          if (mRes.status === 'fulfilled' && mRes.value.ok) {
+            const mj = await mRes.value.json();
+            const normM = normalizeMcqs(mj);
+            if (normM.length) {
+              mcqs = normM;
+              gotLive = true;
+            }
+          }
+        } catch (e) {
+          console.warn('Offline fallback active', e);
+        }
+
+        if (!concepts.length) normalizeTheory(FALLBACK_THEORY);
+        if (!mcqs.length) mcqs = normalizeMcqs(FALLBACK_MCQS);
+
+        dot.className = gotLive ? 'status-dot live' : 'status-dot offline';
+        txt.textContent = gotLive ? 'Live' : 'Offline';
+
+        flashDeck = [...concepts];
+        renderOverviewBanner();
+        renderChapters();
+        renderQuickJumpAndHub();
+        renderFlashSectionChips();
+        renderMcqFilterChips();
+        renderTheory();
+        renderFlashcard();
+        renderMcqs();
+        renderSaved();
+        updateBadgesAndHome();
+      }
+
+      // Navigation
+      function switchTab(tab) {
+        haptic(10);
+        currentTab = tab;
+        document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+        document.getElementById(`tab-${tab}`).classList.add('active');
+        document.querySelectorAll('.bottom-nav .nav-item').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === tab);
+        });
+        if (tab === 'saved') renderSaved();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      function jumpToTheorySection(code) {
+        switchTab('theory');
+        theorySubtab = 'notes';
+        document.querySelectorAll('#tab-theory .seg-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.subtab === 'notes');
+        });
+        document.getElementById('subtab-notes').style.display = 'block';
+        document.getElementById('subtab-flashcards').style.display = 'none';
+        document.getElementById('subtab-diagrams').style.display = 'none';
+
+        activeSectionCode = code;
+        openSections.add(code);
+        renderQuickJumpAndHub();
+        renderTheory();
+        setTimeout(() => {
+          const el = document.getElementById(`sec-acc-${code.replace('.', '_')}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+
+      // Overview Banner
+      document.getElementById('overviewToggle').addEventListener('click', () => {
+        haptic(8);
+        document.getElementById('overviewBanner').classList.toggle('open');
+      });
+
+      function renderOverviewBanner() {
+        const body = document.getElementById('overviewBody');
+        const title = document.getElementById('overviewTitle');
+        if (overviewItems.length) {
+          title.textContent = overviewItems[0].title;
+          body.innerHTML = overviewItems.map(item => `
+            <div style="margin-bottom:8px;">
+              <strong>${escapeHtml(item.title)}</strong>
+              <div>${formatRichText(item.definition)}</div>
+              ${item.detailed_notes ? `<div>${formatRichText(item.detailed_notes)}</div>` : ''}
+            </div>
+          `).join('');
+        }
+      }
+
+      // Today's Target (first 2 incomplete sections)
+      function getTodayTargets() {
+        const incomplete = sections.filter(s => s.concepts.some(c => !state.learnedConcepts.includes(c.id)));
+        return (incomplete.length ? incomplete : sections).slice(0, 2);
+      }
+
+      document.getElementById('jumpTodayTargetBtn').addEventListener('click', () => {
+        const targets = getTodayTargets();
+        if (targets.length) jumpToTheorySection(targets[0].code);
+      });
+
+      // Home Updates
+      function updateBadgesAndHome() {
+        const totalC = concepts.length || 1;
+        const learnedC = concepts.filter(c => state.learnedConcepts.includes(c.id)).length;
+        const theoryPct = Math.round((learnedC / totalC) * 100);
+
+        const totalM = mcqs.length || 1;
+        const correctM = mcqs.filter(m => state.mcqAnswers[m.id]?.isCorrect).length;
+        const mcqPct = Math.round((correctM / totalM) * 100);
+
+        document.getElementById('ringTheory').style.strokeDashoffset = 364.42 - (364.42 * theoryPct / 100);
+        document.getElementById('ringMcq').style.strokeDashoffset = 270.18 - (270.18 * mcqPct / 100);
+        document.getElementById('overallPct').textContent = `${Math.round((theoryPct + mcqPct) / 2)}%`;
+        document.getElementById('theoryStatText').textContent = `${learnedC}/${concepts.length}`;
+        document.getElementById('mcqStatText').textContent = `${correctM}/${mcqs.length}`;
+
+        // Today's target text
+        const targets = getTodayTargets();
+        document.getElementById('todayTargetText').textContent = targets.length ? targets.map(t => t.code).join(' + ') : 'All Done! 🎉';
+
+        // Streak
+        document.getElementById('streakNum').textContent = state.streak.count || 1;
+        const daysWrap = document.getElementById('weekDots');
+        const labels = ['සඳු', 'අඟ', 'බදා', 'බ්‍රහ', 'සිකු', 'සෙන', 'ඉරි'];
+        const now = new Date();
+        const mondayOffset = (now.getDay() + 6) % 7;
+        const tk = todayKey();
+        daysWrap.innerHTML = '';
+        for (let i = 0; i < 7; i++) {
+          const d = new Date();
+          d.setDate(now.getDate() - mondayOffset + i);
+          const dk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const active = state.streak.days.includes(dk) || dk === tk;
+          const wrap = document.createElement('div');
+          wrap.className = 'day-dot-wrap';
+          wrap.innerHTML = `
+            <div class="day-dot ${active ? 'active' : ''} ${dk === tk ? 'today' : ''}">${active ? '✓' : ''}</div>
+            <span class="day-label">${labels[i]}</span>
+          `;
+          daysWrap.appendChild(wrap);
+        }
+
+        // Weak Spot Year
+        const wrongByYear = {};
+        Object.values(state.mcqAnswers).forEach(ans => {
+          if (ans && !ans.isCorrect && ans.year) wrongByYear[ans.year] = (wrongByYear[ans.year] || 0) + 1;
+        });
+        const sortedWrong = Object.entries(wrongByYear).sort((a, b) => b[1] - a[1]);
+        const wsCard = document.getElementById('weakSpotCard');
+        if (sortedWrong.length) {
+          const [wYear, wCount] = sortedWrong[0];
+          document.getElementById('weakSpotTitle').textContent = `${wYear} වර්ෂයේ වැරදි ${wCount}ක්`;
+          document.getElementById('weakSpotSub').textContent = 'මෙතැන ඔබා ඒ වර්ෂයේ වැරදුණු MCQs නැවත පුහුණු වෙන්න';
+          wsCard.dataset.year = wYear;
+        } else {
+          document.getElementById('weakSpotTitle').textContent = 'තවම වැරදි වර්ෂයක් නැත';
+          document.getElementById('weakSpotSub').textContent = 'MCQs කරලා බලන්න — Weak Spot එක මෙහි පෙන්වයි';
+          wsCard.dataset.year = '';
+        }
+
+        document.getElementById('continueTitle').textContent = state.lastConceptTitle || 'පාඩම 01: ආර්ථික විද්‍යාවට හැඳින්වීම';
+
+        const wrongCount = Object.values(state.mcqAnswers).filter(a => a && !a.isCorrect).length;
+        const totalSaved = state.starredConcepts.length + state.starredMcqs.length;
+        const badge = document.getElementById('savedBadge');
+        badge.textContent = totalSaved;
+        badge.classList.toggle('show', totalSaved > 0);
+        document.getElementById('savedTheoryCount').textContent = state.starredConcepts.length;
+        document.getElementById('savedMcqCount').textContent = state.starredMcqs.length;
+        document.getElementById('wrongMcqCount').textContent = wrongCount;
+      }
+
+      document.getElementById('continueCard').addEventListener('click', () => switchTab('theory'));
+      document.getElementById('weakSpotCard').addEventListener('click', (e) => {
+        const y = e.currentTarget.dataset.year;
+        if (y) {
+          mcqFilterYear = y;
+          mcqOnlyWrong = true;
+          document.getElementById('filterWrongBtn').classList.add('active');
+          renderMcqFilterChips();
+          renderMcqs();
+        }
+        switchTab('mcqs');
+      });
+
+      function renderChapters() {
+        const grid = document.getElementById('chapterGrid');
+        grid.innerHTML = CHAPTERS.map(ch => `
+          <button class="chapter-card ${ch.live ? 'live' : 'locked'}" ${ch.live ? '' : 'disabled'}>
+            <div class="chapter-num">
+              <span>CH ${ch.id}</span>
+              <span class="pill-tag ${ch.live ? 'green' : 'amber'}" style="padding:2px 6px;font-size:9px;">${ch.live ? 'LIVE' : 'SOON'}</span>
+            </div>
+            <div class="chapter-title">${ch.title}</div>
+          </button>
+        `).join('');
+        grid.querySelectorAll('.chapter-card.live').forEach(btn => {
+          btn.addEventListener('click', () => switchTab('theory'));
+        });
+      }
+
+      // Theory Subtabs
+      document.querySelectorAll('#tab-theory .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          haptic(10);
+          theorySubtab = btn.dataset.subtab;
+          document.querySelectorAll('#tab-theory .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.getElementById('subtab-notes').style.display = theorySubtab === 'notes' ? 'block' : 'none';
+          document.getElementById('subtab-flashcards').style.display = theorySubtab === 'flashcards' ? 'block' : 'none';
+          document.getElementById('subtab-diagrams').style.display = theorySubtab === 'diagrams' ? 'block' : 'none';
+        });
+      });
+
+      // Global Short/Full View Mode
+      document.querySelectorAll('#globalViewMode button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          haptic(10);
+          state.viewMode = btn.dataset.mode;
+          document.querySelectorAll('#globalViewMode button').forEach(b => b.classList.toggle('active', b === btn));
+          saveState();
+          renderTheory();
+        });
+      });
+      document.querySelectorAll('#globalViewMode button').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === state.viewMode);
+      });
+
+      document.getElementById('theorySearch').addEventListener('input', renderTheory);
+      document.querySelectorAll('#theoryFilters .chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          haptic(10);
+          theoryFilter = chip.dataset.filter;
+          document.querySelectorAll('#theoryFilters .chip').forEach(c => c.classList.toggle('active', c === chip));
+          renderTheory();
+        });
+      });
+
+      // Quick Jump Strip + Topic Hub Cards
+      function renderQuickJumpAndHub() {
+        const strip = document.getElementById('quickJumpStrip');
+        const hub = document.getElementById('topicHubGrid');
+
+        strip.innerHTML = `<button class="chip ${activeSectionCode === 'all' ? 'active' : ''}" data-sec="all">සියල්ල</button>` +
+          sections.map(s => `<button class="chip ${activeSectionCode === s.code ? 'active' : ''}" data-sec="${s.code}">${s.code}</button>`).join('');
+
+        strip.querySelectorAll('.chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            haptic(10);
+            activeSectionCode = btn.dataset.sec;
+            if (activeSectionCode !== 'all') openSections.add(activeSectionCode);
+            renderQuickJumpAndHub();
+            renderTheory();
+          });
+        });
+
+        hub.innerHTML = sections.map(s => {
+          const total = s.concepts.length;
+          const done = s.concepts.filter(c => state.learnedConcepts.includes(c.id)).length;
+          const pct = total ? Math.round((done / total) * 100) : 0;
+          const isDone = total > 0 && done === total;
+          const shortTitle = s.title.replace(/^1\.\d+\s*[-–:]?\s*/, '');
+          return `
+            <button class="topic-pill-card ${activeSectionCode === s.code ? 'active' : ''} ${isDone ? 'done' : ''}" data-sec="${s.code}">
+              <div class="topic-pill-top">
+                <span>${s.code}</span>
+                <span>${done}/${total}</span>
+              </div>
+              <div class="topic-pill-name">${escapeHtml(shortTitle)}</div>
+              <div class="topic-progress-bar"><div class="topic-progress-fill" style="width:${pct}%"></div></div>
+            </button>
+          `;
+        }).join('');
+
+        hub.querySelectorAll('.topic-pill-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            haptic(12);
+            const code = btn.dataset.sec;
+            activeSectionCode = activeSectionCode === code ? 'all' : code;
+            if (activeSectionCode !== 'all') openSections.add(activeSectionCode);
+            renderQuickJumpAndHub();
+            renderTheory();
+            if (activeSectionCode !== 'all') {
+              setTimeout(() => {
+                const el = document.getElementById(`sec-acc-${code.replace('.', '_')}`);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }, 80);
+            }
+          });
+        });
+      }
+
+      function renderTheory() {
+        const q = (document.getElementById('theorySearch').value || '').trim().toLowerCase();
+        const wrap = document.getElementById('sectionsAccordionWrap');
+        const targetCodes = getTodayTargets().map(t => t.code);
+        let totalShown = 0;
+
+        const html = sections.map(sec => {
+          if (activeSectionCode !== 'all' && sec.code !== activeSectionCode) return '';
+
+          const filtered = sec.concepts.filter(c => {
+            const isLearned = state.learnedConcepts.includes(c.id);
+            const isStar = state.starredConcepts.includes(c.id);
+            if (theoryFilter === 'learned' && !isLearned) return false;
+            if (theoryFilter === 'unlearned' && isLearned) return false;
+            if (theoryFilter === 'starred' && !isStar) return false;
+            if (q) {
+              const hay = `${c.section} ${c.title} ${c.definition} ${c.detailed_notes} ${c.examples} ${c.exam_trap}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+
+          if (!filtered.length) return '';
+          totalShown += filtered.length;
+
+          const doneCount = sec.concepts.filter(c => state.learnedConcepts.includes(c.id)).length;
+          const allDone = doneCount === sec.concepts.length;
+          const isOpen = q.length > 0 || activeSectionCode === sec.code || openSections.has(sec.code);
+          const isTarget = targetCodes.includes(sec.code);
+          const sprint = MICRO_SPRINTS[sec.code];
+
+          return `
+            <section class="accordion-section ${isOpen ? 'open' : ''} ${isTarget ? 'today-target' : ''}" id="sec-acc-${sec.code.replace('.', '_')}" data-sec="${sec.code}">
+              <div class="accordion-head">
+                <div class="accordion-head-left">
+                  <div class="accordion-code-row">
+                    <span class="pill-tag ${allDone ? 'green' : 'blue'}">${sec.code} • ${doneCount}/${sec.concepts.length}</span>
+                    ${isTarget && !allDone ? '<span class="pill-tag amber">Today</span>' : ''}
+                  </div>
+                  <div class="accordion-title">${escapeHtml(sec.title)}</div>
+                </div>
+                <div class="accordion-head-right">
+                  <span class="accordion-chevron">▼</span>
+                </div>
+              </div>
+              <div class="accordion-body">
+                ${filtered.map(c => {
+                  const isLearned = state.learnedConcepts.includes(c.id);
+                  const isStar = state.starredConcepts.includes(c.id);
+                  const isShort = state.viewMode === 'short';
+                  return `
+                    <article class="concept-card ${isLearned ? 'learned' : ''} ${isShort ? 'short-mode' : ''}" data-id="${c.id}">
+                      <div class="concept-head">
+                        <div style="flex:1;min-width:0;">
+                          <div class="concept-title">${escapeHtml(c.title)}</div>
+                          ${c.definition ? `<div class="concept-hook">${escapeHtml(c.definition)}</div>` : ''}
+                        </div>
+                        <div class="concept-actions">
+                          <div class="mode-toggle card-mode-toggle" data-id="${c.id}">
+                            <button data-cmode="short" class="${isShort ? 'active' : ''}">S</button>
+                            <button data-cmode="full" class="${!isShort ? 'active' : ''}">F</button>
+                          </div>
+                          <button class="mini-btn ${isStar ? 'starred' : ''}" data-act="star" title="Bookmark">${isStar ? '⭐' : '☆'}</button>
+                          <button class="mini-btn ${isLearned ? 'checked' : ''}" data-act="learn" title="Mark Learned">${isLearned ? '✓' : '○'}</button>
+                        </div>
+                      </div>
+                      <div class="concept-layers layer-full">
+                        ${c.detailed_notes ? `<div class="notes-box"><span class="box-label">විස්තරාත්මක සටහන් (Breakdown)</span>${formatRichText(c.detailed_notes)}</div>` : ''}
+                        ${c.examples ? `<div class="example-box"><span class="box-label">💡 උදාහරණ</span>${formatRichText(c.examples)}</div>` : ''}
+                        ${c.exam_trap ? `<div class="trap-box"><span class="box-label">⚠ වරද්දගන්න එපා (Exam Trap)</span>${escapeHtml(c.exam_trap)}</div>` : ''}
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+
+                ${allDone && sprint ? `
+                  <div class="micro-sprint" data-sec="${sec.code}">
+                    <h4>⚡ ${sec.code} Micro-Sprint Check</h4>
+                    <p>${escapeHtml(sprint.q)}</p>
+                    <div class="micro-opts">
+                      ${sprint.opts.map(opt => {
+                        const chosen = state.sprintDone[sec.code];
+                        let cls = '';
+                        if (chosen) {
+                          if (opt === sprint.ans) cls = 'correct';
+                          else if (opt === chosen) cls = 'wrong';
+                        }
+                        return `<button class="micro-btn ${cls}" data-ans="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+                      }).join('')}
+                    </div>
+                    ${state.sprintDone[sec.code] ? `<div class="micro-feedback">${state.sprintDone[sec.code] === sprint.ans ? '✅ නිවැරදියි! ' : '❌ '} ${escapeHtml(sprint.exp)}</div>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            </section>
+          `;
+        }).join('');
+
+        wrap.innerHTML = totalShown ? html : '<div class="empty-state">ගැළපෙන සංකල්ප හමු නොවීය.</div>';
+
+        // Accordion toggles
+        wrap.querySelectorAll('.accordion-head').forEach(head => {
+          head.addEventListener('click', () => {
+            haptic(8);
+            const acc = head.closest('.accordion-section');
+            const code = acc.dataset.sec;
+            const willOpen = !acc.classList.contains('open');
+            acc.classList.toggle('open', willOpen);
+            if (willOpen) openSections.add(code);
+            else openSections.delete(code);
+          });
+        });
+
+        // Per-card Short/Full toggle
+        wrap.querySelectorAll('.card-mode-toggle button').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            haptic(8);
+            const card = btn.closest('.concept-card');
+            const mode = btn.dataset.cmode;
+            card.classList.toggle('short-mode', mode === 'short');
+            btn.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+          });
+        });
+
+        // Star & Learn buttons
+        wrap.querySelectorAll('.concept-card').forEach(card => {
+          const id = card.dataset.id;
+          const concept = concepts.find(x => x.id === id);
+
+          card.querySelector('[data-act="star"]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            haptic(14);
+            const idx = state.starredConcepts.indexOf(id);
+            if (idx >= 0) state.starredConcepts.splice(idx, 1);
+            else state.starredConcepts.push(id);
+            saveState();
+            renderTheory();
+            toast(idx >= 0 ? 'Bookmark ඉවත් කළා' : '⭐ Saved එකට එක් කළා');
+          });
+
+          card.querySelector('[data-act="learn"]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            haptic(18);
+            const idx = state.learnedConcepts.indexOf(id);
+            if (idx >= 0) state.learnedConcepts.splice(idx, 1);
+            else {
+              state.learnedConcepts.push(id);
+              if (concept) state.lastConceptTitle = concept.title;
+              recordActivity();
+            }
+            saveState();
+            renderQuickJumpAndHub();
+            renderTheory();
+          });
+        });
+
+        // Micro-sprint buttons
+        wrap.querySelectorAll('.micro-sprint .micro-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            haptic(16);
+            const secCode = btn.closest('.micro-sprint').dataset.sec;
+            state.sprintDone[secCode] = btn.dataset.ans;
+            saveState();
+            renderTheory();
+          });
+        });
+      }
+
+      // Flashcards
+      function renderFlashSectionChips() {
+        const wrap = document.getElementById('flashSectionChips');
+        wrap.innerHTML = `<button class="chip ${flashSectionFilter === 'all' ? 'active' : ''}" data-fsec="all">සියල්ල</button>` +
+          sections.map(s => `<button class="chip ${flashSectionFilter === s.code ? 'active' : ''}" data-fsec="${s.code}">${s.code}</button>`).join('');
+        wrap.querySelectorAll('.chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            haptic(10);
+            flashSectionFilter = btn.dataset.fsec;
+            flashIndex = 0;
+            renderFlashSectionChips();
+            renderFlashcard();
+          });
+        });
+      }
+
+      function getFilteredFlashDeck() {
+        return flashDeck.filter(c => {
+          if (flashSectionFilter !== 'all' && c.sectionCode !== flashSectionFilter) return false;
+          if (flashStarOnly && !state.starredConcepts.includes(c.id)) return false;
+          return true;
+        });
+      }
+
+      function renderFlashcard() {
+        const list = getFilteredFlashDeck();
+        const card = document.getElementById('flashCard');
+        card.classList.remove('flipped');
+        if (!list.length) {
+          document.getElementById('flashMeta').textContent = '0 cards';
+          document.getElementById('fcSection').textContent = 'Empty';
+          document.getElementById('fcFrontTitle').textContent = 'මෙම filter එකට cards නැත';
+          document.getElementById('fcBackDef').textContent = '';
+          document.getElementById('fcBackNotes').textContent = '';
+          return;
+        }
+        if (flashIndex >= list.length) flashIndex = 0;
+        const c = list[flashIndex];
+        document.getElementById('flashMeta').textContent = `Card ${flashIndex + 1} / ${list.length}`;
+        document.getElementById('fcSection').textContent = c.sectionCode;
+        document.getElementById('fcFrontTitle').textContent = c.title;
+        document.getElementById('fcBackDef').textContent = c.definition;
+        document.getElementById('fcBackNotes').innerHTML = (c.detailed_notes ? formatRichText(c.detailed_notes) : '') +
+          (c.exam_trap ? `<div class="trap-box" style="margin-top:8px;"><span class="box-label">⚠ Exam Trap</span>${escapeHtml(c.exam_trap)}</div>` : '');
+      }
+
+      document.getElementById('flashCard').addEventListener('click', (e) => {
+        haptic(12);
+        e.currentTarget.classList.toggle('flipped');
+      });
+      document.getElementById('flashStarFilter').addEventListener('click', (e) => {
+        haptic(10);
+        flashStarOnly = !flashStarOnly;
+        e.currentTarget.classList.toggle('primary', flashStarOnly);
+        flashIndex = 0;
+        renderFlashcard();
+      });
+      document.getElementById('flashShuffle').addEventListener('click', () => {
+        haptic(14);
+        flashDeck = [...flashDeck].sort(() => Math.random() - 0.5);
+        flashIndex = 0;
+        renderFlashcard();
+        toast('Cards shuffle කළා 🔀');
+      });
+      document.querySelectorAll('.srs-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const list = getFilteredFlashDeck();
+          if (!list.length) return;
+          const c = list[flashIndex];
+          const rating = btn.dataset.srs;
+          haptic(rating === 'easy' ? 18 : 12);
+          const days = rating === 'hard' ? 0.01 : rating === 'good' ? 1 : 4;
+          state.srs[c.id] = { rating, intervalDays: days, nextDue: Date.now() + days * 86400000 };
+          recordActivity();
+          saveState();
+          flashIndex = (flashIndex + 1) % list.length;
+          renderFlashcard();
+          toast(rating === 'hard' ? '😓 ඉක්මනින් නැවත පෙන්වයි' : rating === 'good' ? '🤔 හෙට නැවත පෙන්වයි' : '😎 දින 4කින් පෙන්වයි');
+        });
+      });
+
+      // PPC Simulator
+      const simSliderX = document.getElementById('simSliderX');
+      const simSliderShift = document.getElementById('simSliderShift');
+      function updateSimulator() {
+        const xPct = Number(simSliderX.value);
+        const shift = Number(simSliderShift.value) / 100;
+        document.getElementById('simXLabel').textContent = `${xPct}%`;
+        document.getElementById('simShiftLabel').textContent = `${Math.round(shift * 100)}%`;
+
+        const maxX = 10 * shift;
+        const maxY = 10 * shift;
+        const x = (xPct / 100) * maxX;
+        const y = Math.sqrt(Math.max(0, maxY * maxY - x * x));
+        const moc = y > 0.05 ? (x / y) : 99;
+
+        const svgMaxX = 226 * Math.min(1.12, shift);
+        const svgMaxY = 152 * Math.min(1.12, shift);
+        const cx = 42 + (x / maxX) * svgMaxX;
+        const cy = 188 - (y / maxY) * svgMaxY;
+
+        document.getElementById('simCurve').setAttribute('d', `M 42 ${188 - svgMaxY} Q ${42 + svgMaxX * 0.74} ${188 - svgMaxY * 0.96} ${42 + svgMaxX} 188`);
+        document.getElementById('simPoint').setAttribute('cx', cx);
+        document.getElementById('simPoint').setAttribute('cy', cy);
+        document.getElementById('simProjX').setAttribute('x1', cx);
+        document.getElementById('simProjX').setAttribute('x2', cx);
+        document.getElementById('simProjX').setAttribute('y2', cy);
+        document.getElementById('simProjY').setAttribute('y1', cy);
+        document.getElementById('simProjY').setAttribute('y2', cy);
+        document.getElementById('simProjY').setAttribute('x2', cx);
+
+        const lbl = document.getElementById('simPointLabel');
+        lbl.setAttribute('x', Math.min(cx + 8, 232));
+        lbl.setAttribute('y', Math.max(cy - 8, 24));
+        lbl.textContent = `P(${x.toFixed(1)}, ${y.toFixed(1)})`;
+
+        document.getElementById('simValX').textContent = x.toFixed(1);
+        document.getElementById('simValY').textContent = y.toFixed(1);
+        document.getElementById('simOppCost').textContent = moc > 20 ? '∞' : moc.toFixed(2);
+      }
+      simSliderX.addEventListener('input', updateSimulator);
+      simSliderShift.addEventListener('input', updateSimulator);
+      updateSimulator();
+
+      // Timer & Focus
+      function formatTime(s) {
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+      document.getElementById('timerToggle').addEventListener('click', (e) => {
+        haptic(12);
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          e.currentTarget.textContent = '▶ Start';
+        } else {
+          timerId = setInterval(() => {
+            timerSec++;
+            document.getElementById('timerDisplay').textContent = formatTime(timerSec);
+          }, 1000);
+          e.currentTarget.textContent = '⏸ Pause';
+        }
+      });
+      document.getElementById('timerReset').addEventListener('click', () => {
+        haptic(12);
+        clearInterval(timerId);
+        timerId = null;
+        timerSec = 0;
+        document.getElementById('timerDisplay').textContent = '00:00';
+        document.getElementById('timerToggle').textContent = '▶ Start';
+      });
+      document.getElementById('focusToggle').addEventListener('click', (e) => {
+        haptic(15);
+        const on = document.body.classList.toggle('focus-mode');
+        e.currentTarget.textContent = on ? '✕ Exit Focus' : '🎯 Focus Mode';
+        toast(on ? 'Focus Mode සක්‍රීයයි' : 'Focus Mode අක්‍රීයයි');
+      });
+
+      // MCQs
+      function renderMcqFilterChips() {
+        const years = ['All', ...new Set(mcqs.map(m => m.year))].sort();
+        const comps = ['All', ...new Set(mcqs.map(m => m.competency))];
+
+        const yWrap = document.getElementById('mcqYearChips');
+        yWrap.innerHTML = years.map(y => `
+          <button class="chip ${mcqFilterYear === y ? 'active' : ''}" data-y="${y}">${y === 'All' ? 'සියලු වර්ෂ' : y}</button>
+        `).join('');
+        yWrap.querySelectorAll('.chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            haptic(10);
+            mcqFilterYear = btn.dataset.y;
+            renderMcqFilterChips();
+            renderMcqs();
+          });
+        });
+
+        const cWrap = document.getElementById('mcqCompChips');
+        cWrap.innerHTML = comps.map(c => `
+          <button class="chip ${mcqFilterComp === c ? 'active' : ''}" data-c="${escapeHtml(c)}">${c === 'All' ? 'සියලු නිපුණතා' : escapeHtml(c)}</button>
+        `).join('');
+        cWrap.querySelectorAll('.chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            haptic(10);
+            mcqFilterComp = btn.dataset.c;
+            renderMcqFilterChips();
+            renderMcqs();
+          });
+        });
+      }
+
+      document.getElementById('filterWrongBtn').addEventListener('click', (e) => {
+        haptic(10);
+        mcqOnlyWrong = !mcqOnlyWrong;
+        e.currentTarget.classList.toggle('active', mcqOnlyWrong);
+        renderMcqs();
+      });
+      document.getElementById('filterSavedMcqBtn').addEventListener('click', (e) => {
+        haptic(10);
+        mcqOnlySaved = !mcqOnlySaved;
+        e.currentTarget.classList.toggle('active', mcqOnlySaved);
+        renderMcqs();
+      });
+      document.getElementById('resetMcqAnswersBtn').addEventListener('click', () => {
+        haptic(16);
+        if (!confirm('සියලු MCQ පිළිතුරු නැවත Reset කරන්නද?')) return;
+        state.mcqAnswers = {};
+        saveState();
+        renderMcqs();
+        toast('MCQ පිළිතුරු Reset කළා');
+      });
+
+      function spawnSparkles(container) {
+        const colors = ['#10b981', '#38bdf8', '#f59e0b', '#a78bfa', '#ffffff'];
+        for (let i = 0; i < 16; i++) {
+          const s = document.createElement('span');
+          s.className = 'sparkle';
+          const angle = (Math.PI * 2 * i) / 16 + Math.random() * 0.25;
+          const dist = 42 + Math.random() * 58;
+          s.style.left = '50%';
+          s.style.top = '45%';
+          s.style.background = colors[i % colors.length];
+          s.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+          s.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+          container.appendChild(s);
+          setTimeout(() => s.remove(), 750);
+        }
+      }
+
+      function renderMcqs() {
+        const wrap = document.getElementById('mcqsList');
+        const list = mcqs.filter(m => {
+          if (mcqFilterYear !== 'All' && m.year !== mcqFilterYear) return false;
+          if (mcqFilterComp !== 'All' && m.competency !== mcqFilterComp) return false;
+          if (mcqOnlyWrong && (!state.mcqAnswers[m.id] || state.mcqAnswers[m.id].isCorrect)) return false;
+          if (mcqOnlySaved && !state.starredMcqs.includes(m.id)) return false;
+          return true;
+        });
+
+        if (!list.length) {
+          wrap.innerHTML = '<div class="empty-state">මෙම filter එකට ගැළපෙන MCQs හමු නොවීය.</div>';
+          return;
+        }
+
+        wrap.innerHTML = list.map(m => {
+          const ans = state.mcqAnswers[m.id];
+          const isStar = state.starredMcqs.includes(m.id);
+          const isDual = m.correct.length > 1;
+          const distractors = m.distractor_analysis || {};
+          return `
+            <article class="mcq-card ${ans ? (ans.isCorrect ? 'glow-correct' : '') : ''}" data-id="${m.id}">
+              <div class="mcq-header">
+                <div class="mcq-badges">
+                  <span class="pill-tag blue">${m.year} • Q${String(m.number).padStart(2, '0')}</span>
+                  <span class="pill-tag purple">${escapeHtml(m.competency)}</span>
+                  ${isDual ? '<span class="pill-tag amber">Dual Answer</span>' : ''}
+                </div>
+                <button class="mini-btn ${isStar ? 'starred' : ''}" data-act="star" title="Bookmark MCQ">${isStar ? '⭐' : '☆'}</button>
+              </div>
+              <div class="mcq-question">${formatRichText(m.question)}</div>
+              <div class="options-list">
+                ${m.options.map((opt, idx) => {
+                  const num = idx + 1;
+                  let cls = '';
+                  if (ans) {
+                    if (m.correct.includes(num)) cls = 'correct';
+                    else if (ans.selected === num) cls = 'wrong';
+                  }
+                  return `
+                    <button class="opt-btn ${cls}" data-opt="${num}">
+                      <span class="opt-num">${num}</span>
+                      <span>${escapeHtml(opt)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${ans ? `
+                <div class="analysis-box">
+                  <h4>${ans.isCorrect ? '✅ නිවැරදි පිළිතුර!' : `❌ වැරදියි — නිවැරදි පිළිතුර: ${m.correct.join(' / ')}`}</h4>
+                  ${m.theory_note ? `<div class="theory-note-callout"><strong>📘 Theory Note:</strong> ${escapeHtml(m.theory_note)}</div>` : ''}
+                  ${m.explanation ? `<p style="margin-bottom:6px;">${escapeHtml(m.explanation)}</p>` : ''}
+                  ${Object.entries(distractors).map(([k, v]) => `
+                    <div class="distractor-item"><strong>(${escapeHtml(k)})</strong> ${escapeHtml(v)}</div>
+                  `).join('')}
+                  ${!ans.isCorrect ? `<button class="review-theory-btn" data-jump="${m.sectionCode}">📖 Review Theory (${m.sectionCode}) →</button>` : ''}
+                </div>
+              ` : ''}
+            </article>
+          `;
+        }).join('');
+
+        wrap.querySelectorAll('.mcq-card').forEach(card => {
+          const id = card.dataset.id;
+          const m = mcqs.find(x => x.id === id);
+
+          card.querySelector('[data-act="star"]').addEventListener('click', () => {
+            haptic(14);
+            const idx = state.starredMcqs.indexOf(id);
+            if (idx >= 0) state.starredMcqs.splice(idx, 1);
+            else state.starredMcqs.push(id);
+            saveState();
+            renderMcqs();
+            toast(idx >= 0 ? 'MCQ Bookmark ඉවත් කළා' : '⭐ MCQ Save කළා');
+          });
+
+          const jumpBtn = card.querySelector('.review-theory-btn');
+          if (jumpBtn) {
+            jumpBtn.addEventListener('click', () => {
+              haptic(15);
+              jumpToTheorySection(jumpBtn.dataset.jump);
+            });
+          }
+
+          card.querySelectorAll('.opt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const selected = Number(btn.dataset.opt);
+              const isCorrect = m.correct.includes(selected);
+              state.mcqAnswers[id] = { selected, isCorrect, year: m.year };
+              recordActivity();
+              saveState();
+              renderMcqs();
+
+              const freshCard = wrap.querySelector(`.mcq-card[data-id="${id}"]`);
+              if (freshCard) {
+                if (isCorrect) {
+                  haptic([18, 30, 22]);
+                  spawnSparkles(freshCard);
+                } else {
+                  haptic([35, 30, 35]);
+                  freshCard.classList.add('shake-wrong');
+                }
+              }
+            });
+          });
+        });
+      }
+
+      // Saved Tab
+      document.querySelectorAll('#tab-saved .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          haptic(10);
+          savedSubtab = btn.dataset.saved;
+          document.querySelectorAll('#tab-saved .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderSaved();
+        });
+      });
+
+      function renderSaved() {
+        const wrap = document.getElementById('savedList');
+        if (savedSubtab === 'theory') {
+          const list = concepts.filter(c => state.starredConcepts.includes(c.id));
+          if (!list.length) {
+            wrap.innerHTML = '<div class="empty-state">⭐ Star කරපු Theory concepts තවම නැත.</div>';
+            return;
+          }
+          wrap.innerHTML = list.map(c => `
+            <div class="concept-card" style="margin-top:0;margin-bottom:10px;">
+              <div class="pill-tag blue" style="margin-bottom:6px;">${c.sectionCode}</div>
+              <div class="concept-title">${escapeHtml(c.title)}</div>
+              <div class="concept-hook">${escapeHtml(c.definition)}</div>
+            </div>
+          `).join('');
+        } else if (savedSubtab === 'mcqs') {
+          const list = mcqs.filter(m => state.starredMcqs.includes(m.id));
+          if (!list.length) {
+            wrap.innerHTML = '<div class="empty-state">⭐ Star කරපු MCQs තවම නැත.</div>';
+            return;
+          }
+          wrap.innerHTML = list.map(m => `
+            <div class="card">
+              <div class="pill-tag blue" style="margin-bottom:6px;">${m.year} • Q${String(m.number).padStart(2, '0')}</div>
+              <div style="font-size:13.5px;font-weight:700;margin-bottom:6px;">${escapeHtml(m.question)}</div>
+              <div style="font-size:12px;color:var(--success);font-weight:600;">නිවැරදි පිළිතුර: ${m.correct.join(' / ')}</div>
+            </div>
+          `).join('');
+        } else {
+          const list = mcqs.filter(m => state.mcqAnswers[m.id] && !state.mcqAnswers[m.id].isCorrect);
+          if (!list.length) {
+            wrap.innerHTML = '<div class="empty-state">🎉 වැරදුණු MCQs නැත! නියමයි.</div>';
+            return;
+          }
+          wrap.innerHTML = list.map(m => `
+            <div class="card" style="border-color:rgba(244,63,94,0.35);">
+              <div class="pill-tag red" style="margin-bottom:6px;">${m.year} • Q${String(m.number).padStart(2, '0')} • ඔබේ උත්තරය: ${state.mcqAnswers[m.id].selected}</div>
+              <div style="font-size:13.5px;font-weight:700;margin-bottom:6px;">${escapeHtml(m.question)}</div>
+              <div style="font-size:12px;color:var(--success);font-weight:600;">නිවැරදි පිළිතුර: ${m.correct.join(' / ')}</div>
+              <button class="review-theory-btn" data-jump="${m.sectionCode}">📖 Review Theory (${m.sectionCode}) →</button>
+            </div>
+          `).join('');
+          wrap.querySelectorAll('.review-theory-btn').forEach(btn => {
+            btn.addEventListener('click', () => jumpToTheorySection(btn.dataset.jump));
+          });
+        }
+      }
+
+      // Backup / Restore
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        haptic(18);
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `AL_Econ_Master_Backup_${todayKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toast('Backup JSON download වුණා ✓');
+      });
+
+      document.getElementById('importInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            state = { ...structuredClone(defaultState), ...parsed };
+            applyTheme();
+            saveState();
+            renderQuickJumpAndHub();
+            renderTheory();
+            renderFlashcard();
+            renderMcqs();
+            renderSaved();
+            toast('Backup Restore සාර්ථකයි ✓');
+            haptic([15, 25, 15]);
+          } catch {
+            toast('වැරදි JSON ෆයිල් එකක්!');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Init
+      applyTheme();
+      recordActivity();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
