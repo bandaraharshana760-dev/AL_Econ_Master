@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="si" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AL Econ Master — A/L Economics Study Hub</title>
+  <meta name="description" content="A/L Economics සිංහල මාධ්‍ය ස්වයං අධ්‍යයන මධ්‍යස්ථානය (Chapters 01-12)" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AL Econ Master" />
+
+  <!-- Inline PWA Manifest (Single-file ready) -->
+  <link rel="manifest" href='data:application/manifest+json,{
+    "name": "AL Econ Master",
+    "short_name": "EconMaster",
+    "start_url": "./",
+    "display": "standalone",
+    "background_color": "#0b0f19",
+    "theme_color": "#6366f1",
+    "icons": [
+      {
+        "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%236366f1%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2250%22>📈</text></svg>",
+        "sizes": "192x192",
+        "type": "image/svg+xml"
+      }
+    ]
+  }' />
+
+  <!-- Google Fonts: Sinhala + Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-elevated: #111827;
+      --card: rgba(20, 27, 45, 0.88);
+      --card-hover: rgba(28, 38, 62, 0.96);
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --primary-glow: rgba(99, 102, 241, 0.25);
+      --accent: #06b6d4;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --header-h: 64px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      --primary: #4f46e5;
+      --primary-light: #6366f1;
+      --primary-glow: rgba(79, 70, 229, 0.15);
+      --accent: #0284c7;
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.1);
+      --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 10%, rgba(6, 182, 212, 0.08) 0px, transparent 45%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 48px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: rgba(11, 15, 25, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+
+    [data-theme="light"] .topbar {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      box-shadow: 0 4px 14px var(--primary-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--primary-light);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    /* Hero / Stats Summary on Home */
+    .hero-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(6, 182, 212, 0.12));
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .status-dot.loading {
+      background: var(--warning);
+      animation: pulse 1.2s infinite;
+    }
+
+    .status-dot.error {
+      background: var(--danger);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    [data-theme="light"] .stat-box {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .stat-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 40px 13px 42px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+      padding: 4px;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    /* Chapter Cards Grid */
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .section-heading h2 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .chapters-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .chapters-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .chapter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .chapter-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: rgba(99, 102, 241, 0.45);
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-card:active {
+      transform: scale(0.985);
+    }
+
+    .chapter-card.locked {
+      opacity: 0.72;
+    }
+
+    .chapter-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chapter-badge {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: var(--primary-glow);
+      color: var(--primary-light);
+      letter-spacing: 0.3px;
+    }
+
+    .state-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .state-badge.ready {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .state-badge.soon {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .chapter-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .chapter-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    /* Chapter Detail View */
+    .view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chapter-header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .chapter-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .chapter-header-title {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 10px 8px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* Section Accordion */
+    .section-block {
+      margin-bottom: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .section-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: background 0.2s ease;
+    }
+
+    .section-header:hover {
+      background: var(--card-hover);
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .sec-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .sec-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chevron {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .section-block.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .section-body {
+      display: none;
+      padding: 0 14px 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-block.open .section-body {
+      display: block;
+    }
+
+    /* Concept Card */
+    .concept-card {
+      margin-top: 12px;
+      background: rgba(11, 15, 25, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    [data-theme="light"] .concept-card {
+      background: #f8fafc;
+    }
+
+    .concept-card.learned {
+      border-color: rgba(16, 185, 129, 0.42);
+      background: rgba(16, 185, 129, 0.04);
+    }
+
+    .concept-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .concept-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-light);
+      line-height: 1.45;
+    }
+
+    [data-theme="light"] .concept-name {
+      color: var(--primary);
+    }
+
+    .learn-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .learn-toggle:hover {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .learn-toggle.checked {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .def-box {
+      background: rgba(99, 102, 241, 0.09);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .sub-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 10px 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notes-list, .examples-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .notes-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .notes-list li::before {
+      content: "•";
+      position: absolute;
+      left: 3px;
+      color: var(--primary-light);
+      font-weight: 800;
+    }
+
+    .examples-box {
+      background: rgba(6, 182, 212, 0.07);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .examples-list li {
+      font-size: 13px;
+      color: var(--text);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .examples-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Placeholder / Empty / Error Card */
+    .placeholder-card {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .placeholder-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .placeholder-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .placeholder-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    /* Loading Skeleton */
+    .loader-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Highlighted Search Match */
+    mark {
+      background: rgba(245, 158, 11, 0.35);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.28s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="backBtn" class="icon-btn" style="display: none;" title="ආපසු" aria-label="Back">←</button>
+      <div class="brand" id="brandHome">
+        <div class="brand-icon">📈</div>
+        <div class="brand-text">
+          <h1>AL Econ Master</h1>
+          <span id="topbarSub">A/L Economics Study Hub</span>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="refreshBtn" class="icon-btn" title="GitHub එකෙන් Refresh කරන්න" aria-label="Refresh">↻</button>
+      <button id="themeBtn" class="icon-btn" title="Theme මාරු කරන්න" aria-label="Toggle Theme">☀️</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HOME VIEW -->
+    <section id="homeView" class="view active">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-title">ආයුබෝවන්! අද මොකද්ද පාඩම් කරන්නේ?</div>
+            <div class="hero-sub">සිංහල මාධ්‍ය ආර්ථික විද්‍යාව — ඒකක 01 සිට 12 දක්වා</div>
+          </div>
+          <div class="status-pill" id="syncStatus">
+            <span class="status-dot loading" id="statusDot"></span>
+            <span id="statusText">Loading...</span>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="statLoaded">0/12</div>
+            <div class="stat-lbl">සූදානම් ඒකක</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statLearned">0</div>
+            <div class="stat-lbl">ඉගෙන ගත් කරුණු</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statPercent">0%</div>
+            <div class="stat-lbl">සමස්ත ප්‍රගතිය</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="homeSearch" class="search-input" placeholder="පාඩමක් හෝ අංකයක් සොයන්න... (උදා: 01, ඉල්ලුම)" />
+        <button id="homeSearchClear" class="search-clear" aria-label="Clear search">✕</button>
+      </div>
+
+      <div class="section-heading">
+        <h2>විෂය නිර්දේශයේ පාඩම් 12</h2>
+        <span style="font-size: 12px; color: var(--text-muted);" id="chapterCountLbl">12 Chapters</span>
+      </div>
+
+      <div class="chapters-grid" id="chaptersGrid"></div>
+    </section>
+
+    <!-- CHAPTER DETAIL VIEW -->
+    <section id="chapterView" class="view">
+      <div class="chapter-header-card">
+        <div class="chapter-header-top">
+          <span class="chapter-badge" id="chViewBadge">CHAPTER 01</span>
+          <span class="state-badge ready" id="chViewState">Ready</span>
+        </div>
+        <div class="chapter-header-title" id="chViewTitle">Loading...</div>
+        <div class="progress-summary">
+          <span>ඔබේ ප්‍රගතිය</span>
+          <span id="chProgressText">0 / 0 ඉගෙන ගත්තා (0%)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="chProgressBar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="theory" role="tab">📘 Theory</button>
+        <button class="tab-btn" data-tab="diagrams" role="tab">📊 Diagrams</button>
+        <button class="tab-btn" data-tab="mcqs" role="tab">📝 MCQs</button>
+      </div>
+
+      <!-- Theory Tab -->
+      <div id="tab-theory" class="tab-panel active">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="theorySearch" class="search-input" placeholder="මේ පාඩම ඇතුළේ concept හෝ නිර්වචන සොයන්න..." />
+          <button id="theorySearchClear" class="search-clear" aria-label="Clear search">✕</button>
+        </div>
+        <div id="theoryContent"></div>
+      </div>
+
+      <!-- Diagrams Tab -->
+      <div id="tab-diagrams" class="tab-panel">
+        <div class="placeholder-card">
+          <div class="placeholder-icon">📊</div>
+          <div class="placeholder-title">Interactive Diagrams — ළඟදීම!</div>
+          <div class="placeholder-desc">
+            මේ පාඩමට අදාළ සියලුම ආර්ථික විද්‍යා ප්‍රස්තාර (PPF, Demand/Supply, Equilibrium, Elasticity) පැහැදිලි කිරීම් එක්ක ඉක්මනින්ම මෙතනට එකතු වෙනවා.
+          </div>
+          <button class="btn-primary" onclick="switchTab('theory')">📘 Theory කොටසට යන්න</button>
+        </div>
+      </div>
+
+      <!-- MCQs Tab -->
+      <div id="tab-mcqs" class="tab-panel">
+        <div class="placeholder-card">
+          <div class="placeholder-icon">📝</div>
+          <div class="placeholder-title">Past Paper MCQs — ළඟදීම!</div>
+          <div class="placeholder-desc">
+            පසුගිය අවුරුදු 10ක A/L Past Paper බහුවරණ ප්‍රශ්න (MCQs) ලකුණු ගණනය කිරීම සහ පැහැදිලි කිරීම් සමඟ ඉක්මනින්ම මෙතනට එකතු වෙනවා.
+          </div>
+          <button class="btn-primary" onclick="switchTab('theory')">📘 Theory කොටසට යන්න</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      AL Econ Master • Hosted on GitHub Pages (`bandarahars/AL_Econ_Master`)
+    </footer>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ==============================
+    // CONFIG & DEFAULT SYLLABUS
+    // ==============================
+    const GITHUB_REPO = 'bandarahars/AL_Econ_Master';
+    const OUTPUT_PATH = 'output';
+    const STORAGE_KEY_PROGRESS = 'al_econ_master_progress_v1';
+    const STORAGE_KEY_THEME = 'al_econ_master_theme_v1';
+
+    // Sri Lanka A/L Economics 12 Chapters (Fallback names before JSON loads)
+    const SYLLABUS_CHAPTERS = [
+      { chapter: '01', title: 'ආර්ථික විද්‍යාව හැඳින්වීම' },
+      { chapter: '02', title: 'ඉල්ලුම, සැපයුම හා වෙළඳපොළ සමතුලිතය' },
+      { chapter: '03', title: 'වෙළඳපොළට රජයේ මැදිහත්වීම' },
+      { chapter: '04', title: 'ව්‍යාපාරික නිෂ්පාදන ආර්ථිකය' },
+      { chapter: '05', title: 'සාර්ව ආර්ථික විද්‍යාව හා ජාතික ගිණුම්කරණය' },
+      { chapter: '06', title: 'සාර්ව ආර්ථික සමතුලිතය' },
+      { chapter: '07', title: 'මුදල්, බැංකු හා මූල්‍ය ප්‍රතිපත්තිය' },
+      { chapter: '08', title: 'වෙළඳපොළ අසාර්ථක වීම් හා රාජ්‍ය මූල්‍යය' },
+      { chapter: '09', title: 'ජාත්‍යන්තර වෙළඳාම හා ගෙවුම් ශේෂය' },
+      { chapter: '10', title: 'ආර්ථික වර්ධනය හා සංවර්ධනය' },
+      { chapter: '11', title: 'ශ්‍රී ලංකා ආර්ථිකයේ වත්මන් ප්‍රවණතා' },
+      { chapter: '12', title: 'විශේෂ ආර්ථික ප්‍රතිපත්ති හා අභියෝග' }
+    ];
+
+    // State
+    let repoFilesMap = {};   // { '01': { name, download_url } }
+    let chapterCache = {};   // { '01': parsedJSON }
+    let learnedMap = {};     // { '01::1.1::conceptName': true }
+    let activeChapter = null;
+
+    // Elements
+    const homeView = document.getElementById('homeView');
+    const chapterView = document.getElementById('chapterView');
+    const chaptersGrid = document.getElementById('chaptersGrid');
+    const backBtn = document.getElementById('backBtn');
+    const brandHome = document.getElementById('brandHome');
+    const themeBtn = document.getElementById('themeBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const topbarSub = document.getElementById('topbarSub');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const homeSearch = document.getElementById('homeSearch');
+    const homeSearchClear = document.getElementById('homeSearchClear');
+    const theorySearch = document.getElementById('theorySearch');
+    const theorySearchClear = document.getElementById('theorySearchClear');
+    const toastEl = document.getElementById('toast');
+
+    // ==============================
+    // HELPERS
+    // ==============================
+    function normalizeChapterNum(val) {
+      const m = String(val || '').match(/\d+/);
+      if (!m) return null;
+      return String(parseInt(m[0], 10)).padStart(2, '0');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark>$1</mark>');
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function getConceptKey(chNum, secNum, name) {
+      return `${chNum}::${secNum}::${String(name || '').trim()}`;
+    }
+
+    function countChapterConcepts(data) {
+      if (!data || !Array.isArray(data.sections)) return 0;
+      return data.sections.reduce((acc, s) => acc + (Array.isArray(s.concepts) ? s.concepts.length : 0), 0);
+    }
+
+    function countChapterLearned(chNum, data) {
+      if (!data || !Array.isArray(data.sections)) return 0;
+      let count = 0;
+      data.sections.forEach(s => {
+        (s.concepts || []).forEach(c => {
+          if (learnedMap[getConceptKey(chNum, s.section_number, c.name)]) count++;
+        });
+      });
+      return count;
+    }
+
+    // ==============================
+    // THEME & LOCAL STORAGE
+    // ==============================
+    function loadProgress() {
+      try {
+        learnedMap = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || '{}');
+      } catch {
+        learnedMap = {};
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(learnedMap));
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEY_THEME) || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+      themeBtn.textContent = saved === 'dark' ? '☀️' : '🌙';
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(STORAGE_KEY_THEME, next);
+      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'dark' ? '#0b0f19' : '#f1f5f9');
+    });
+
+    // ==============================
+    // GITHUB API LOADER
+    // ==============================
+    function setSyncStatus(type, text) {
+      statusDot.className = `status-dot ${type}`;
+      statusText.textContent = text;
+    }
+
+    async function fetchOutputDirectory() {
+      setSyncStatus('loading', 'Syncing...');
+      repoFilesMap = {};
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${OUTPUT_PATH}`;
+        const res = await fetch(apiUrl, { cache: 'no-store' });
+
+        if (!res.ok) {
+          throw new Error(`GitHub API Error: ${res.status}`);
+        }
+
+        const files = await res.json();
+        const jsonFiles = Array.isArray(files)
+          ? files.filter(f => f.type === 'file' && f.name.toLowerCase().endsWith('.json'))
+          : [];
+
+        jsonFiles.forEach(file => {
+          const chNum = normalizeChapterNum(file.name);
+          if (chNum) {
+            repoFilesMap[chNum] = {
+              name: file.name,
+              download_url: file.download_url
+            };
+          }
+        });
+
+        // Pre-fetch metadata/content for available files (especially Chapter 01)
+        const availKeys = Object.keys(repoFilesMap);
+        await Promise.allSettled(
+          availKeys.map(chNum => fetchChapterJSON(chNum))
+        );
+
+        setSyncStatus('', `${availKeys.length} Live`);
+      } catch (err) {
+        console.warn('GitHub API fetch warning:', err);
+        setSyncStatus('error', 'Offline / Limit');
+      }
+
+      updateHomeStats();
+      renderChaptersGrid(homeSearch.value.trim());
+    }
+
+    async function fetchChapterJSON(chNum) {
+      if (chapterCache[chNum]) return chapterCache[chNum];
+      const meta = repoFilesMap[chNum];
+      if (!meta || !meta.download_url) return null;
+
+      try {
+        const res = await fetch(meta.download_url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`Failed to fetch ${meta.name}`);
+        const data = await res.json();
+        chapterCache[chNum] = data;
+        return data;
+      } catch (err) {
+        console.error(`Error loading Chapter ${chNum}:`, err);
+        return null;
+      }
+    }
+
+    // ==============================
+    // RENDER HOME
+    // ==============================
+    function updateHomeStats() {
+      const availableChapters = Object.keys(repoFilesMap).length;
+      let totalConcepts = 0;
+      let totalLearned = 0;
+
+      Object.keys(chapterCache).forEach(chNum => {
+        const data = chapterCache[chNum];
+        totalConcepts += countChapterConcepts(data);
+        totalLearned += countChapterLearned(chNum, data);
+      });
+
+      const pct = totalConcepts > 0 ? Math.round((totalLearned / totalConcepts) * 100) : 0;
+
+      document.getElementById('statLoaded').textContent = `${availableChapters}/12`;
+      document.getElementById('statLearned').textContent = totalLearned;
+      document.getElementById('statPercent').textContent = `${pct}%`;
+    }
+
+    function renderChaptersGrid(query = '') {
+      const q = query.toLowerCase();
+      const filtered = SYLLABUS_CHAPTERS.filter(ch => {
+        const liveTitle = (chapterCache[ch.chapter]?.title || ch.title).toLowerCase();
+        return !q || ch.chapter.includes(q) || liveTitle.includes(q) || ch.title.toLowerCase().includes(q);
+      });
+
+      document.getElementById('chapterCountLbl').textContent = `${filtered.length} Chapters`;
+
+      if (filtered.length === 0) {
+        chaptersGrid.innerHTML = `
+          <div class="placeholder-card" style="grid-column: 1 / -1;">
+            <div class="placeholder-icon">🔎</div>
+            <div class="placeholder-title">පාඩමක් හමු වුණේ නැහැ</div>
+            <div class="placeholder-desc">"${escapeHtml(query)}" වලට ගැළපෙන පාඩමක් නැහැ. වෙනත් වචනයක් උත්සාහ කරන්න.</div>
+          </div>`;
+        return;
+      }
+
+      chaptersGrid.innerHTML = filtered.map(ch => {
+        const isAvailable = Boolean(repoFilesMap[ch.chapter]);
+        const cached = chapterCache[ch.chapter];
+        const displayTitle = cached?.title || ch.title;
+        const total = cached ? countChapterConcepts(cached) : 0;
+        const learned = cached ? countChapterLearned(ch.chapter, cached) : 0;
+        const pct = total > 0 ? Math.round((learned / total) * 100) : 0;
+
+        return `
+          <article class="chapter-card ${isAvailable ? '' : 'locked'}" onclick="openChapter('${ch.chapter}')">
+            <div class="chapter-card-top">
+              <span class="chapter-badge">CHAPTER ${ch.chapter}</span>
+              <span class="state-badge ${isAvailable ? 'ready' : 'soon'}">
+                ${isAvailable ? '● Available' : 'Coming Soon'}
+              </span>
+            </div>
+            <h3 class="chapter-title">${highlightText(displayTitle, query)}</h3>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: ${pct}%;"></div>
+            </div>
+            <div class="chapter-meta">
+              <span>${isAvailable ? `${cached?.sections?.length || 0} Sections` : 'ඉක්මනින්ම...'}</span>
+              <span style="margin-left: auto; font-weight: 600; color: ${pct === 100 && total > 0 ? 'var(--success)' : 'var(--text-muted)'};">
+                ${isAvailable && total > 0 ? `${learned}/${total} (${pct}%)` : '0%'}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==============================
+    // OPEN & RENDER CHAPTER
+    // ==============================
+    async function openChapter(chNum) {
+      activeChapter = chNum;
+      const base = SYLLABUS_CHAPTERS.find(c => c.chapter === chNum) || { chapter: chNum, title: `Chapter ${chNum}` };
+
+      homeView.classList.remove('active');
+      chapterView.classList.add('active');
+      backBtn.style.display = 'grid';
+      topbarSub.textContent = `Chapter ${chNum}`;
+      theorySearch.value = '';
+      theorySearchClear.classList.remove('visible');
+      switchTab('theory');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const chViewBadge = document.getElementById('chViewBadge');
+      const chViewState = document.getElementById('chViewState');
+      const chViewTitle = document.getElementById('chViewTitle');
+      const theoryContent = document.getElementById('theoryContent');
+
+      chViewBadge.textContent = `CHAPTER ${chNum}`;
+      chViewTitle.textContent = chapterCache[chNum]?.title || base.title;
+
+      // Not available yet
+      if (!repoFilesMap[chNum]) {
+        chViewState.textContent = 'Coming Soon';
+        chViewState.className = 'state-badge soon';
+        updateChapterProgressUI(chNum, null);
+        theoryContent.innerHTML = `
+          <div class="placeholder-card">
+            <div class="placeholder-icon">🚧</div>
+            <div class="placeholder-title">Chapter ${chNum} — Coming Soon!</div>
+            <div class="placeholder-desc">
+              මේ පාඩමට අදාළ JSON නෝට්ස් තාම GitHub රෙපෝ එකේ <code>output/</code> ෆෝල්ඩර් එකට ඇඩ් වෙලා නැහැ. ඇඩ් වුණ ගමන් මේක ඕටෝම පෙන්නනවා.
+            </div>
+            <button class="btn-primary" onclick="goHome()">← පාඩම් ලැයිස්තුවට යන්න</button>
+          </div>
+        `;
+        return;
+      }
+
+      chViewState.textContent = 'Live from GitHub';
+      chViewState.className = 'state-badge ready';
+
+      // Show loader if not cached
+      if (!chapterCache[chNum]) {
+        theoryContent.innerHTML = `
+          <div class="loader-wrap">
+            <div class="spinner"></div>
+            <div>Chapter ${chNum} නෝට්ස් ලෝඩ් වෙමින් පවතී...</div>
+          </div>
+        `;
+      }
+
+      const data = await fetchChapterJSON(chNum);
+      if (!data) {
+        theoryContent.innerHTML = `
+          <div class="placeholder-card">
+            <div class="placeholder-icon">⚠️</div>
+            <div class="placeholder-title">ඩේටා ලෝඩ් කරන්න බැරි වුණා</div>
+            <div class="placeholder-desc">ඉන්ටර්නෙට් සම්බන්ධතාවය හෝ JSON ෆෝමැට් එක පරීක්ෂා කරලා ආපහු උත්සාහ කරන්න.</div>
+            <button class="btn-primary" onclick="openChapter('${chNum}')">↻ නැවත උත්සාහ කරන්න</button>
+          </div>
+        `;
+        return;
+      }
+
+      chViewTitle.textContent = data.title || base.title;
+      updateChapterProgressUI(chNum, data);
+      renderTheory(chNum, data, '');
+    }
+
+    function updateChapterProgressUI(chNum, data) {
+      const total = data ? countChapterConcepts(data) : 0;
+      const learned = data ? countChapterLearned(chNum, data) : 0;
+      const pct = total > 0 ? Math.round((learned / total) * 100) : 0;
+      document.getElementById('chProgressText').textContent = `${learned} / ${total} ඉගෙන ගත්තා (${pct}%)`;
+      document.getElementById('chProgressBar').style.width = `${pct}%`;
+    }
+
+    function renderTheory(chNum, data, query = '') {
+      const container = document.getElementById('theoryContent');
+      const q = query.trim().toLowerCase();
+      const sections = Array.isArray(data?.sections) ? data.sections : [];
+
+      if (sections.length === 0) {
+        container.innerHTML = `
+          <div class="placeholder-card">
+            <div class="placeholder-icon">📄</div>
+            <div class="placeholder-title">Sections හමු වුණේ නැහැ</div>
+            <div class="placeholder-desc">මේ JSON ෆයිල් එකේ තාම content ඇතුළත් කරලා නැහැ.</div>
+          </div>`;
+        return;
+      }
+
+      let renderedCount = 0;
+      const html = sections.map((sec, sIdx) => {
+        const concepts = Array.isArray(sec.concepts) ? sec.concepts : [];
+        const matchedConcepts = concepts.filter(c => {
+          if (!q) return true;
+          const haystack = [
+            sec.section_number,
+            sec.title,
+            c.name,
+            c.definition,
+            ...(c.detailed_notes || []),
+            ...(c.examples || [])
+          ].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+
+        if (matchedConcepts.length === 0) return '';
+        renderedCount += matchedConcepts.length;
+
+        const secLearned = concepts.filter(c => learnedMap[getConceptKey(chNum, sec.section_number, c.name)]).length;
+        const isOpen = q ? true : sIdx === 0;
+
+        const conceptsHtml = matchedConcepts.map(c => {
+          const key = getConceptKey(chNum, sec.section_number, c.name);
+          const isLearned = Boolean(learnedMap[key]);
+          const notes = Array.isArray(c.detailed_notes) ? c.detailed_notes : [];
+          const examples = Array.isArray(c.examples) ? c.examples : [];
+
+          return `
+            <div class="concept-card ${isLearned ? 'learned' : ''}" data-key="${escapeHtml(key)}">
+              <div class="concept-top">
+                <div class="concept-name">${highlightText(c.name, query)}</div>
+                <button
+                  class="learn-toggle ${isLearned ? 'checked' : ''}"
+                  onclick="toggleLearned(this, '${escapeHtml(chNum)}', '${escapeHtml(sec.section_number)}', '${escapeHtml(String(c.name || '').replace(/'/g, "\\'"))}')"
+                >
+                  ${isLearned ? '✓ ඉගෙන ගත්තා' : '○ ඉගෙන ගත්තා'}
+                </button>
+              </div>
+
+              ${c.definition ? `
+                <div class="def-box">
+                  <strong>නිර්වචනය:</strong> ${highlightText(c.definition, query)}
+                </div>
+              ` : ''}
+
+              ${notes.length > 0 ? `
+                <div class="sub-label">📌 සවිස්තරාත්මක සටහන්</div>
+                <ul class="notes-list">
+                  ${notes.map(n => `<li>${highlightText(n, query)}</li>`).join('')}
+                </ul>
+              ` : ''}
+
+              ${examples.length > 0 ? `
+                <div class="examples-box">
+                  <div class="sub-label" style="margin-top: 0; color: var(--accent);">💡 උදාහරණ</div>
+                  <ul class="examples-list">
+                    ${examples.map(ex => `<li>${highlightText(ex, query)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="section-block ${isOpen ? 'open' : ''}">
+            <button class="section-header" onclick="this.parentElement.classList.toggle('open')">
+              <div class="section-header-left">
+                <span class="sec-num">${escapeHtml(sec.section_number || `${sIdx + 1}`)}</span>
+                <div>
+                  <div class="sec-title">${highlightText(sec.title || 'මාතෘකාව', query)}</div>
+                  <div class="sec-meta">${secLearned}/${concepts.length} concepts ඉගෙන ගත්තා</div>
+                </div>
+              </div>
+              <span class="chevron">▼</span>
+            </button>
+            <div class="section-body">
+              ${conceptsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (renderedCount === 0) {
+        container.innerHTML = `
+          <div class="placeholder-card">
+            <div class="placeholder-icon">🔎</div>
+            <div class="placeholder-title">කිසිවක් හමු වුණේ නැහැ</div>
+            <div class="placeholder-desc">"${escapeHtml(query)}" වලට ගැළපෙන concept එකක් මේ පාඩමේ නැහැ.</div>
+          </div>`;
+      } else {
+        container.innerHTML = html;
+      }
+    }
+
+    function toggleLearned(btn, chNum, secNum, name) {
+      const key = getConceptKey(chNum, secNum, name);
+      if (learnedMap[key]) {
+        delete learnedMap[key];
+        btn.classList.remove('checked');
+        btn.textContent = '○ ඉගෙන ගත්තා';
+        btn.closest('.concept-card').classList.remove('learned');
+        showToast('ලකුණු කිරීම ඉවත් කළා');
+      } else {
+        learnedMap[key] = true;
+        btn.classList.add('checked');
+        btn.textContent = '✓ ඉගෙන ගත්තා';
+        btn.closest('.concept-card').classList.add('learned');
+        showToast('නියමයි! ඉගෙන ගත්තා කියලා සේව් වුණා ✓');
+      }
+
+      saveProgress();
+      const data = chapterCache[chNum];
+      updateChapterProgressUI(chNum, data);
+      updateHomeStats();
+
+      // Update section meta count live
+      const secBlock = btn.closest('.section-block');
+      if (secBlock) {
+        const allCards = secBlock.querySelectorAll('.concept-card').length;
+        const checkedCards = secBlock.querySelectorAll('.concept-card.learned').length;
+        const meta = secBlock.querySelector('.sec-meta');
+        if (meta) meta.textContent = `${checkedCards}/${allCards} concepts ඉගෙන ගත්තා`;
+      }
+    }
+
+    // ==============================
+    // NAVIGATION & TABS
+    // ==============================
+    function goHome() {
+      activeChapter = null;
+      chapterView.classList.remove('active');
+      homeView.classList.add('active');
+      backBtn.style.display = 'none';
+      topbarSub.textContent = 'A/L Economics Study Hub';
+      renderChaptersGrid(homeSearch.value.trim());
+      updateHomeStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `tab-${tabName}`);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    backBtn.addEventListener('click', goHome);
+    brandHome.addEventListener('click', goHome);
+
+    refreshBtn.addEventListener('click', async () => {
+      chapterCache = {};
+      showToast('GitHub එකෙන් අලුත් ඩේටා ගන්නවා...');
+      await fetchOutputDirectory();
+      if (activeChapter && repoFilesMap[activeChapter]) {
+        openChapter(activeChapter);
+      }
+    });
+
+    // Search Listeners
+    homeSearch.addEventListener('input', () => {
+      const val = homeSearch.value;
+      homeSearchClear.classList.toggle('visible', val.length > 0);
+      renderChaptersGrid(val.trim());
+    });
+
+    homeSearchClear.addEventListener('click', () => {
+      homeSearch.value = '';
+      homeSearchClear.classList.remove('visible');
+      renderChaptersGrid('');
+      homeSearch.focus();
+    });
+
+    theorySearch.addEventListener('input', () => {
+      const val = theorySearch.value;
+      theorySearchClear.classList.toggle('visible', val.length > 0);
+      if (activeChapter && chapterCache[activeChapter]) {
+        renderTheory(activeChapter, chapterCache[activeChapter], val);
+      }
+    });
+
+    theorySearchClear.addEventListener('click', () => {
+      theorySearch.value = '';
+      theorySearchClear.classList.remove('visible');
+      if (activeChapter && chapterCache[activeChapter]) {
+        renderTheory(activeChapter, chapterCache[activeChapter], '');
+      }
+      theorySearch.focus();
+    });
+
+    // ==============================
+    // INIT
+    // ==============================
+    initTheme();
+    loadProgress();
+    renderChaptersGrid();
+    fetchOutputDirectory();
+  </script>
+</body>
+</html>
