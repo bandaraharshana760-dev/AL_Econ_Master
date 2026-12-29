@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>PWA Check</title>
+  <style>
+    body{font-family:monospace;background:#0f172a;color:#e2e8f0;padding:14px;font-size:13px;line-height:1.5;word-break:break-all}
+    .ok{color:#4ade80}.err{color:#f87171}.warn{color:#facc15}
+  </style>
+</head>
+<body>
+<div id="out">Checking...</div>
+<script>
+(async () => {
+  const out = document.getElementById('out');
+  const lines = [];
+  const log = (c, m) => { lines.push(`<div class="${c}">${m}</div>`); out.innerHTML = lines.join(''); };
+
+  try {
+    const html = await (await fetch('./index.html?t=' + Date.now())).text();
+    const mm = html.match(/<link[^>]*rel=["']manifest["'][^>]*>/i);
+    log(mm ? 'ok' : 'err', 'manifest link: ' + (mm ? mm[0].replace(/</g,'&lt;').replace(/>/g,'&gt;') : 'MISSING'));
+    const sw = html.match(/serviceWorker\.register\([^)]*\)/i);
+    const swIdx = html.search(/serviceWorker\.register/i);
+    const bEnd = html.search(/<\/body>/i);
+    const pos = (swIdx > -1 && bEnd > -1) ? (swIdx < bEnd ? ' (before &lt;/body&gt;)' : ' (AFTER &lt;/body&gt;!)') : '';
+    log(sw ? 'ok' : 'err', 'SW in index: ' + (sw ? sw[0] : 'MISSING') + pos);
+  } catch (e) { log('err', 'index error: ' + e.message); }
+
+  try {
+    const r = await fetch('./manifest.json?t=' + Date.now());
+    const m = await r.json();
+    log('ok', `manifest HTTP ${r.status} | start_url=${m.start_url} | scope=${m.scope} | display=${m.display}`);
+    for (const ic of (m.icons || [])) {
+      const ir = await fetch(ic.src + '?t=' + Date.now());
+      const b = await ir.blob();
+      const buf = new Uint8Array(await b.slice(0, 4).arrayBuffer());
+      const isPng = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47;
+      const img = new Image();
+      const u = URL.createObjectURL(b);
+      await new Promise(ok => { img.onload = img.onerror = ok; img.src = u; });
+      URL.revokeObjectURL(u);
+      const real = img.naturalWidth ? `${img.naturalWidth}x${img.naturalHeight}` : 'FAIL';
+      log(isPng && real === ic.sizes ? 'ok' : 'err', `${ic.src}: HTTP ${ir.status} | realPNG=${isPng} | mime=${b.type} | need=${ic.sizes} | got=${real}`);
+    }
+  } catch (e) { log('err', 'manifest error: ' + e.message); }
+
+  try {
+    const sr = await fetch('./sw.js?t=' + Date.now());
+    log(sr.ok ? 'ok' : 'err', `sw.js HTTP ${sr.status} | ${sr.headers.get('content-type')}`);
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      if (!regs.length) log('err', 'SW active: NONE');
+      regs.forEach(g => log(g.active ? 'ok' : 'warn', 'SW reg: ' + g.scope + ' | active=' + !!g.active + ' | waiting=' + !!g.waiting + ' | installing=' + !!g.installing));
+    }
+    log('warn', 'Caches: ' + ((await caches.keys()).join(', ') || 'EMPTY'));
+  } catch (e) { log('err', 'SW error: ' + e.message); }
+
+  let fired = false;
+  window.addEventListener('beforeinstallprompt', e => { fired = true; e.preventDefault(); log('ok', 'beforeinstallprompt: FIRED'); });
+  setTimeout(() => { if (!fired) log('err', 'beforeinstallprompt: NOT fired (3s)'); }, 3000);
+})();
+</script>
+</body>
+</html>
