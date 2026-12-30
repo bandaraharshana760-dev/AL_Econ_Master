@@ -1,0 +1,37 @@
+name: Sync Google Drive Inbox
+
+on:
+  workflow_dispatch: # Manually run කරන්න
+  schedule:
+    - cron: '0 */6 * * *' # පැය 6කට සැරයක් auto run වෙන්න
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Google Drive libraries
+        run: pip install google-api-python-client google-auth
+
+      - name: Run Drive Sync Script
+        env:
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+        run: python scripts/sync_drive.py
+
+      - name: Commit synced files
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add raw_inbox/
+          git diff --staged --quiet || git commit -m "chore: sync files from Econ_Bot_Inbox"
+          git push
