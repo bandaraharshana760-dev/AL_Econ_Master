@@ -1,0 +1,34 @@
+name: Auto Bump SW Cache Version
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'index.html'
+      - 'output/**'
+      - 'pwa/**'
+
+permissions:
+  contents: write
+
+jobs:
+  bump-sw:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Bump CACHE_NAME in sw.js
+        run: |
+          CURRENT=$(grep -oP "al-econ-master-v\K[0-9]+" sw.js | head -1)
+          NEXT=$((CURRENT + 1))
+          sed -i "s/al-econ-master-v${CURRENT}/al-econ-master-v${NEXT}/g" sw.js
+          echo "Updated sw.js from v${CURRENT} to v${NEXT}"
+
+      - name: Commit updated sw.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sw.js
+          git commit -m "chore: auto-bump sw.js cache version" || exit 0
+          git push
