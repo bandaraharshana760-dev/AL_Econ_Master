@@ -1,7 +1,8 @@
-const CACHE_NAME = 'al-econ-master-v4';
+const CACHE_NAME = 'al-econ-master-v5';
 const ASSETS = [
   './',
   './index.html',
+  './pwa/manifest.json',
   './icon-192.png',
   './icon-512.png'
 ];
