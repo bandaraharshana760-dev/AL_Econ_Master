@@ -1,9 +1,9 @@
 name: Sync Google Drive Inbox
 
 on:
-  workflow_dispatch: # Manually run කරන්න
+  workflow_dispatch:
   schedule:
-    - cron: '0 */6 * * *' # පැය 6කට සැරයක් auto run වෙන්න
+    - cron: '0 */6 * * *'
 
 permissions:
   contents: write
@@ -25,7 +25,8 @@ jobs:
 
       - name: Run Drive Sync Script
         env:
-          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_CREDENTIALS }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
         run: python scripts/sync_drive.py
 
       - name: Commit synced files
