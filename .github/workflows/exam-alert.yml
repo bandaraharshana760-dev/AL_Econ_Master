@@ -1,0 +1,32 @@
+name: 2027 A/L Exam Alert Watcher
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # පැය 6කට සැරයක් auto run වේ
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-exams:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Exam Watcher
+        run: python scripts/check_exam.py
+
+      - name: Commit updated exam_alerts.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add output/exam_alerts.json || true
+          git commit -m "chore: update exam_alerts.json" || exit 0
+          git push
