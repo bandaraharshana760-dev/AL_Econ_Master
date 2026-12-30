@@ -1,4 +1,4 @@
-const CACHE_NAME = 'al-econ-master-v9';
+const CACHE_NAME = 'al-econ-master-v10';
 const ASSETS = [
   './',
   './index.html',
