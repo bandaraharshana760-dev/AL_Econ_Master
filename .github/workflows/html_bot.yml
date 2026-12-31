@@ -1,0 +1,40 @@
+name: HTML Editor Bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      instruction:
+        description: 'index-v2.html එකේ කරන්න ඕනේ වෙනස (Edit instruction)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  edit-html:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Gemini SDK
+        run: pip install google-generativeai
+
+      - name: Run HTML Editor Bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EDIT_INSTRUCTION: ${{ github.event.inputs.instruction }}
+        run: python scripts/html_editor_bot.py
+
+      - name: Commit and Push Changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index-v2.html
+          git diff --staged --quiet || (git commit -m "Bot: update index-v2.html" && git push)
