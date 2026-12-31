@@ -14,7 +14,8 @@ genai.configure(api_key=api_key)
 model = genai.GenerativeModel("gemini-2.5-flash")
 
 # 2. දැනට තියෙන index-v2.html එක කියවීම
-file_path = "index-v2.html"
+file_path = "index.html"
+
 with open(file_path, "r", encoding="utf-8") as f:
     current_html = f.read()
 
