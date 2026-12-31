@@ -1,6 +1,7 @@
 import os
 import json
 import io
+import time
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload
@@ -59,57 +60,81 @@ else:
 
         # Upload PDF to Gemini API and process
         uploaded_file = client.files.upload(file=local_pdf)
-        prompt =         prompt = (
-            "You are an expert Sri Lankan A/L Economics teacher writing a complete, exam-ready textbook. "
-            "Read this PDF thoroughly and extract EVERY SINGLE detail, concept, definition, characteristic, "
-            "comparison, formula, diagram explanation, and example in clear, detailed Sinhala. "
-            "Do NOT summarize briefly or skip anything — treat this as a full study guide so a student "
-            "can score an 'A' solely from this output.\n\n"
-            "Return ONLY a valid JSON object matching this exact structure (no markdown backticks):\n"
-            "{\n"
-            '  "chapter": "01",\n'
-            '  "title": "පාඩමේ සම්පූර්ණ නම",\n'
-            '  "sections": [\n'
-            "    {\n"
-            '      "section_number": "1.1",\n'
-            '      "title": "උප-පාඩමේ නම",\n'
-            '      "concepts": [\n'
-            "        {\n"
-            '          "name": "සංකල්පයේ නම",\n'
-            '          "definition": "පැහැදිලි, නිවැරදි සිංහල නිර්වචනය",\n'
-            '          "detailed_notes": ["කරුණ 1", "කරුණ 2", "විභාගයට වැදගත් ලක්ෂණ"],\n'
-            '          "examples": ["ප්‍රායෝගික උදාහරණය 1", "උදාහරණය 2"]\n'
-            "        }\n"
-            "      ]\n"
-            "    }\n"
-            "  ]\n"
-            "}"
-        )
 
-import time
-
-response = None
-for attempt in range(3):
-    try:
-        response = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
-            contents=[uploaded_file, prompt]
-        )
-        break
-    except Exception as e:
-        print(f"Attempt {attempt + 1} failed: {e}")
-        if attempt < 2:
-            time.sleep(15)
+        # Auto-detect if it's an MCQ PDF or a Lesson PDF
+        if "mcq" in file_name.lower():
+            prompt = (
+                "You are an expert Sri Lankan A/L Economics teacher. "
+                "Read this MCQ PDF thoroughly and extract EVERY question in clear, accurate Sinhala. "
+                "Return ONLY a valid JSON array (no markdown backticks) where each object has:\n"
+                "{\n"
+                '  "id": "m2021_u3_q12",\n'
+                '  "year": "2021",\n'
+                '  "unit": 3,\n'
+                '  "number": 12,\n'
+                '  "question": "ප්‍රශ්නය සම්පූර්ණයෙන්",\n'
+                '  "prompt": "ප්‍රශ්නය සම්පූර්ණයෙන්",\n'
+                '  "options": ["විකල්පය 1", "විකල්පය 2", "විකල්පය 3", "විකල්පය 4", "විකල්පය 5"],\n'
+                '  "answer": [1],\n'
+                '  "mini_theory": "අදාළ කෙටි සිද්ධාන්තය",\n'
+                '  "explanation": "නිවැරදි පිළිතුර සඳහා පැහැදිලි කිරීම"\n'
+                "}"
+            )
         else:
-            raise
+            prompt = (
+                "You are an expert Sri Lankan A/L Economics teacher writing a complete, exam-ready textbook. "
+                "Read this PDF thoroughly and extract EVERY SINGLE detail, concept, definition, characteristic, "
+                "comparison, formula, diagram explanation, and example in clear, detailed Sinhala. "
+                "Do NOT summarize briefly or skip anything — treat this as a full study guide so a student "
+                "can score an 'A' solely from this output.\n\n"
+                "Return ONLY a valid JSON object matching this exact structure (no markdown backticks):\n"
+                "{\n"
+                '  "chapter": "01",\n'
+                '  "title": "පාඩමේ සම්පූර්ණ නම",\n'
+                '  "sections": [\n'
+                "    {\n"
+                '      "section_number": "1.1",\n'
+                '      "title": "උප-පාඩමේ නම",\n'
+                '      "concepts": [\n'
+                "        {\n"
+                '          "name": "සංකල්පයේ නම",\n'
+                '          "definition": "පැහැදිලි, නිවැරදි සිංහල නිර්වචනය",\n'
+                '          "detailed_notes": ["කරුණ 1", "කරුණ 2", "විභාගයට වැදගත් ලක්ෂණ"],\n'
+                '          "examples": ["ප්‍රායෝගික උදාහරණය 1", "උදාහරණය 2"]\n'
+                "        }\n"
+                "      ]\n"
+                "    }\n"
+                "  ]\n"
+                "}"
+            )
 
-        
+        response = None
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(
+                    model="gemini-3.5-flash-lite",
+                    contents=[uploaded_file, prompt]
+                )
+                break
+            except Exception as e:
+                print(f"Attempt {attempt + 1} failed: {e}")
+                if attempt < 2:
+                    time.sleep(15)
+                else:
+                    raise
 
-        # Save output
+        # Save output as .json (remove markdown ```json fences if present)
+        text = response.text.strip()
+        if text.startswith("```"):
+            text = text.split("\n", 1)[-1]
+        if text.endswith("```"):
+            text = text.rsplit("```", 1)[0]
+        text = text.strip()
+
         safe_name = file_name.replace(" ", "_").replace(".pdf", "")
-        out_path = os.path.join("output", f"{safe_name}.md")
+        out_path = os.path.join("output", f"{safe_name}.json")
         with open(out_path, "w", encoding="utf-8") as out_f:
-            out_f.write(response.text)
+            out_f.write(text)
 
         # Clean up temp files
         client.files.delete(name=uploaded_file.name)
