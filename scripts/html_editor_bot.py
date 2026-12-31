@@ -11,7 +11,8 @@ if not api_key or not instruction:
     sys.exit(1)
 
 genai.configure(api_key=api_key)
-model = genai.GenerativeModel("gemini-2.5-flash")
+model = genai.GenerativeModel("gemini-3.5-flash-lite")
+
 
 # 2. දැනට තියෙන index-v2.html එක කියවීම
 file_path = "index.html"
