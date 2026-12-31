@@ -48,7 +48,7 @@ if updated_html.startswith("```"):
 if "<html" in updated_html.lower() and "</html>" in updated_html.lower():
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(updated_html)
-    print("Success: index-v2.html updated!")
+    print("Success: index.html updated!")
 else:
     print("Error: Gemini output does not look like valid HTML.")
     sys.exit(1)
