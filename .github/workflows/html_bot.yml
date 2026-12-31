@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       instruction:
-        description: 'index-v2.html එකේ කරන්න ඕනේ වෙනස (Edit instruction)'
+        description: 'index.html එකේ කරන්න ඕනේ වෙනස (Edit instruction)'
         required: true
         type: string
 
@@ -37,4 +37,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index-v2.html
-          git diff --staged --quiet || (git commit -m "Bot: update index-v2.html" && git push)
+          git diff --staged --quiet || (git commit -m "Bot: update index.html" && git push)
