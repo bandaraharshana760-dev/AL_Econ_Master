@@ -1899,7 +1899,7 @@
             number: m.number || i + 1,
             competency: comp,
             sectionCode: directMatch ? directMatch[0] : (compMatch ? compMatch[0] : 'general'),
-            question: m.question || m.stem || '',
+            question: item.question || item.prompt || "",
             options: Array.isArray(m.options) ? m.options : [],
             correct: normalizeCorrectArray(m.correct ?? m.answer ?? m.answers),
             theory_note: m.theory_note || '',
