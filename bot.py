@@ -86,11 +86,24 @@ else:
             "}"
         )
 
+import time
+
+response = None
+for attempt in range(3):
+    try:
         response = client.models.generate_content(
             model="gemini-3.5-flash-lite",
-
             contents=[uploaded_file, prompt]
         )
+        break
+    except Exception as e:
+        print(f"Attempt {attempt + 1} failed: {e}")
+        if attempt < 2:
+            time.sleep(15)
+        else:
+            raise
+
+        
 
         # Save output
         safe_name = file_name.replace(" ", "_").replace(".pdf", "")
