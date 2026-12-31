@@ -29,12 +29,12 @@ jobs:
           GDRIVE_CREDENTIALS: ${{ secrets.GDRIVE_CREDENTIALS }}
         run: python bot.py
 
-      - name: Sync live chapters in index-v2.html
+      - name: Sync live chapters in index.html
         run: python scripts/sync_chapters.py
 
       - name: Commit and push results
         run: |
           git config --global user.name "AL-Econ-Bot"
           git config --global user.email "bot@github.com"
-          git add output/ processed.txt index-v2.html
+          git add output/ processed.txt index.html
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update processed Econ PDFs and sync live chapters" && git push)
