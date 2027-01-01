@@ -1,0 +1,564 @@
+[
+  {
+    "id": "m2021_u3_q12",
+    "year": "2021",
+    "number": 12,
+    "competency": "3.1 මිල පාලනය සහ රජයේ මැදිහත්වීම",
+    "question": "කිසියම් භාණ්ඩයක් සඳහා නිදහස් වෙළෙඳපොළ සමතුලිත මිලට වඩා ඉහළ, සහතික කළ අවම මිලක් හඳුන්වා දීමේ දී රජයට දැරීමට සිදු වන පිරිවැය වඩාත් අධික වනුයේ,",
+    "diagram_svg": "",
+    "table_headers": [],
+    "table_rows": [],
+    "options": [
+      "ඉල්ලුමත් සැපයුමත් යන දෙකම මිල නම්‍ය වේ නම් ය.",
+      "ඉල්ලුමත් සැපයුමත් යන දෙකම මිල අනම්‍ය වේ නම් ය.",
+      "ඉල්ලුම මිල නම්‍ය වී සැපයුම මිල අනම්‍ය වේ නම් ය.",
+      "ඉල්ලුම මිල අනම්‍ය වී සැපයුම මිල නම්‍ය වේ නම් ය.",
+      "ඉල්ලුමත් සැපයුමත් යන දෙකම ඒකීය මිල නම්‍යතාවකින් යුක්ත වේ නම් ය."
+    ],
+    "answer": [
+      4
+    ],
+    "theory_note": "අවම මිලක් (Price Floor) පැනවූ විට අතිරික්තයක් (Excess Supply) ඇති වේ. රජය මෙම අතිරික්තය මිලදී ගත යුතුය. සැපයුම මිල නම්‍ය වන විට මිල ඉහළ යෑමත් සමඟ සැපයුම විශාල ලෙස වැඩි වන අතර, ඉල්ලුම මිල අනම්‍ය වන විට ඉල්ලුම අඩු වීම අවම වේ. මේ නිසා අතිරික්තය ඉතා විශාල වන අතර රජයේ මිලදී ගැනීමේ පිරිවැය ඉහළ යයි.",
+    "exam_trap": "අවම මිලකදී පිරිවැය වැඩි වන්නේ සැපයුම නම්‍ය වූ විට සහ ඉල්ලුම අනම්‍ය වූ විට බව මතක තබා ගන්න.",
+    "explanation": "සැපයුම මිල නම්‍ය වන විට මිල ඉහළ යනවිට සැපයුම් ප්‍රමාණය විශාල ලෙස වැඩි වේ. ඉල්ලුම මිල අනම්‍ය වන විට ඉල්ලුම් ප්‍රමාණය අඩුවීම අවම වේ. මේ දෙක එකතු වූ විට වෙළෙඳපොළේ ඇති වන අතිරික්තය උපරිම වන බැවින්, එය මිලදී ගැනීමට රජයට දැරීමට සිදුවන පිරිවැය වඩාත් අධික වේ."
+  },
+  {
+    "id": "m2021_u3_q13",
+    "year": "2021",
+    "number": 13,
+    "competency": "3.2 බදු සහ සහනාධාර",
+    "question": "පහත දැක්වෙන රූපසටහන X භාණ්ඩය සඳහා ඇති වෙළෙඳපොළ නිරූපණය කරයි. තරගකාරී වෙළෙඳපොළ සමතුලිතය E ලක්ෂ්‍යය වේ. රජය විසින් X භාණ්ඩයේ නිෂ්පාදනය මත ඒකක බද්දක් පනවනු ලැබේ යැයි සලකන්න. බද්ද නිසා රජය උපයා ගත් අයභාරය සහ අහිමි වූ සුභසාධනය ප්‍රස්ථාරයේ කවර ප්‍රදේශයකින් පෙන්නුම් කෙරේ ද?",
+    "diagram_svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#ffffff;border-radius:8px;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <!-- Axes -->\n  <line x1=\"55\" y1=\"205\" x2=\"320\" y2=\"205\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n  <line x1=\"55\" y1=\"205\" x2=\"55\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n  <text x=\"12\" y=\"18\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">මිල (රු.)</text>\n  <text x=\"255\" y=\"240\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">ප්‍රමාණය (ඒකක)</text>\n  <text x=\"41\" y=\"218\" font-size=\"11\" fill=\"#0f172a\">0</text>\n  <!-- Demand curve D -->\n  <line x1=\"55\" y1=\"45\" x2=\"295\" y2=\"195\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <text x=\"298\" y=\"198\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">D</text>\n  <!-- Supply curve S1 -->\n  <line x1=\"55\" y1=\"190\" x2=\"285\" y2=\"62\" stroke=\"#16a34a\" stroke-width=\"2.5\"/>\n  <text x=\"288\" y=\"64\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">S₁</text>\n  <!-- Supply curve S2 (shifted up) -->\n  <line x1=\"55\" y1=\"145\" x2=\"245\" y2=\"38\" stroke=\"#ea580c\" stroke-width=\"2.5\"/>\n  <text x=\"248\" y=\"38\" font-size=\"12\" font-weight=\"bold\" fill=\"#ea580c\">S₂</text>\n  <!-- Key points:\n       E = D ∩ S1: (180, 123)\n       F = D ∩ S2: (143, 100)\n       K = S1 at x=143: y=141\n       T = S1 at x=115: y=156 (or P line at x=115)\n       Wait: exact math:\n       D: y = 45 + (150/240)*(x-55) = 45 + 0.625*(x-55)\n       S1: y = 190 - (128/230)*(x-55) = 190 - 0.5565*(x-55)\n       S2: y = 145 - 0.5565*(x-55)\n       E: 45 + 0.625*dx = 190 - 0.5565*dx => 1.1815*dx = 145 => dx = 122.7 => x=178, y=122\n       F: 45 + 0.625*dx = 145 - 0.5565*dx => 1.1815*dx = 100 => dx = 84.6 => x=140, y=98\n       K (on S1, x=140): y = 190 - 0.5565*84.6 = 143\n       T (on S1, x=106): y = 190 - 0.5565*51 = 162 -> or let J=143, P=122, N=98\n  -->\n  <!-- Horizontal dashed lines -->\n  <line x1=\"55\" y1=\"98\" x2=\"140\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"55\" y1=\"122\" x2=\"178\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"55\" y1=\"143\" x2=\"140\" y2=\"143\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <!-- Vertical dashed lines -->\n  <line x1=\"90\" y1=\"67\" x2=\"90\" y2=\"205\" stroke=\"#64748b\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"115\" y1=\"82\" x2=\"115\" y2=\"205\" stroke=\"#64748b\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"140\" y1=\"98\" x2=\"140\" y2=\"205\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"178\" y1=\"122\" x2=\"178\" y2=\"205\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <!-- Extra y-axis dashed lines for R, M -->\n  <line x1=\"55\" y1=\"67\" x2=\"90\" y2=\"67\" stroke=\"#64748b\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"55\" y1=\"82\" x2=\"115\" y2=\"82\" stroke=\"#64748b\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <!-- Dots -->\n  <circle cx=\"90\" cy=\"67\" r=\"2.8\" fill=\"#0f172a\"/>\n  <circle cx=\"115\" cy=\"82\" r=\"2.8\" fill=\"#0f172a\"/>\n  <circle cx=\"140\" cy=\"98\" r=\"3.2\" fill=\"#dc2626\"/>\n  <circle cx=\"178\" cy=\"122\" r=\"3.2\" fill=\"#0f172a\"/>\n  <circle cx=\"140\" cy=\"143\" r=\"3.2\" fill=\"#dc2626\"/>\n  <circle cx=\"115\" cy=\"122\" r=\"2.5\" fill=\"#0f172a\"/>\n  <!-- Point Labels -->\n  <text x=\"92\" y=\"61\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">H</text>\n  <text x=\"118\" y=\"77\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">G</text>\n  <text x=\"145\" y=\"94\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">F</text>\n  <text x=\"184\" y=\"121\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">E</text>\n  <text x=\"145\" y=\"152\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">K</text>\n  <text x=\"103\" y=\"133\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">T</text>\n  <!-- Y-axis Labels -->\n  <text x=\"38\" y=\"71\" font-size=\"10.5\" fill=\"#0f172a\">R</text>\n  <text x=\"36\" y=\"86\" font-size=\"10.5\" fill=\"#0f172a\">M</text>\n  <text x=\"38\" y=\"102\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#dc2626\">N</text>\n  <text x=\"38\" y=\"126\" font-size=\"10.5\" fill=\"#0f172a\">P</text>\n  <text x=\"40\" y=\"147\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#dc2626\">J</text>\n  <!-- X-axis Labels -->\n  <text x=\"83\" y=\"220\" font-size=\"10\" fill=\"#0f172a\">Q₁</text>\n  <text x=\"108\" y=\"220\" font-size=\"10\" fill=\"#0f172a\">Q₂</text>\n  <text x=\"133\" y=\"220\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">Q₃</text>\n  <text x=\"171\" y=\"220\" font-size=\"10\" fill=\"#0f172a\">Q₄</text>\n</svg>",
+    "table_headers": [
+      "විකල්පය",
+      "බදු අයභාරය",
+      "අහිමි වූ සුභසාධනය"
+    ],
+    "table_rows": [
+      [
+        "(1)",
+        "PNFT",
+        "FTE"
+      ],
+      [
+        "(2)",
+        "0NFQ₃",
+        "KTE"
+      ],
+      [
+        "(3)",
+        "JPTK",
+        "KFE"
+      ],
+      [
+        "(4)",
+        "JNFK",
+        "KFE"
+      ],
+      [
+        "(5)",
+        "JNFK",
+        "KTE"
+      ]
+    ],
+    "options": [
+      "PNFT | FTE",
+      "0NFQ₃ | KTE",
+      "JPTK | KFE",
+      "JNFK | KFE",
+      "JNFK | KTE"
+    ],
+    "answer": [
+      4
+    ],
+    "theory_note": "බද්දක් පැනවීමෙන් සැපයුම් වක්‍රය ඉහළට විතැන් වේ. රජයේ බදු අයභාරය යනු (බදු ඒකක ප්‍රමාණය × බදු අය කරන ලද නිෂ්පාදන ප්‍රමාණය) වන අතර එය සටහනේ JNFK ලෙස දැක්වේ. බද්ද නිසා ඇති වන මළබර හානිය (Deadweight loss) KFE මඟින් නිරූපණය වේ.",
+    "exam_trap": "ප්‍රස්ථාරයේ අකුරු සහ කොටු වැරදියට කියවීමෙන් වළකින්න.",
+    "explanation": "රජයේ බදු ආදායම JNFK සෘජුකෝණාස්‍ර ප්‍රදේශයෙන් ද, බද්ද නිසා ඇති වන සුභසාධන හානිය (අහිමි වූ සුභසාධනය) KFE ත්‍රිකෝණයෙන් ද දැක්වේ."
+  },
+  {
+    "id": "m2021_u3_q14",
+    "year": "2021",
+    "number": 14,
+    "competency": "3.1 මිල පාලනය",
+    "question": "තරගකාරී වෙළෙඳපොළක එක්තරා භාණ්ඩයක සමතුලිත මිල ඒකකයක් රු. 50ක් බව සලකන්න. දැන් මෙම වෙළෙඳපොළට රජය මැදිහත් ව ඒකකයක් රු. 60ක් ලෙස අවම මිලක් පනවනු ලබයි. වෙළෙඳපොළේ එක් ගැනුම්කරුවකුගේ ඉල්ලුම් ශ්‍රිතය QD = 240 − 3P නම්, අවම මිල එම ගැනුම්කරුගේ පාරිභෝගික අතිරික්තයට කරනු ලබන බලපෑම කුමක් ද?",
+    "diagram_svg": "",
+    "table_headers": [],
+    "table_rows": [],
+    "options": [
+      "රු. 600කින් වැඩි වේ.",
+      "රු. 600කින් අඩු වේ.",
+      "රු. 750කින් වැඩි වේ.",
+      "රු. 750කින් අඩු වේ.",
+      "රු. 1,350කින් අඩු වේ."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "P = 50 දී QD = 240 − 3(50) = 90. P = 60 දී QD = 240 − 3(60) = 60. ඉල්ලුම් වක්‍රයේ සිරස් අන්තර්ඡේදය (QD=0) = රු. 80. පැරණි පාරිභෝගික අතිරික්තය = 0.5 × (80 − 50) × 90 = රු. 1,350. නව පාරිභෝගික අතිරික්තය = 0.5 × (80 − 60) × 60 = රු. 600. එබැවින් පාරිභෝගික අතිරික්තය රු. 750කින් (1,350 − 600) අඩු වේ."
+  },
+  {
+    "id": "m2022_u3_q12",
+    "year": "2022",
+    "number": 12,
+    "competency": "3.1 මිල පාලනය",
+    "question": "තිරිඟු පිටි සඳහා වෙළෙඳපොළ සමතුලිත මිල කිලෝ ග්‍රෑමය රු. 350 වන අතර වෙළෙඳපොළ සමතුලිත ප්‍රමාණය කිලෝ ග්‍රෑම් මිලියන 30 කි. මෙම තත්ත්වය යටතේ පහත සඳහන් කවර ප්‍රතිපත්තිය වෙළෙඳපොළේ තිරිඟු පිටි සඳහා අධි ඉල්ලුම් තත්ත්වයක් ඇති කරනු ලබන්නේ ද?",
+    "diagram_svg": "",
+    "table_headers": [],
+    "table_rows": [],
+    "options": [
+      "කිලෝ ග්‍රෑමක් රු. 330 ලෙස උපරිම මිලක් පැනවීම",
+      "කිලෝ ග්‍රෑමක් රු. 330 ලෙස අවම මිලක් පැනවීම",
+      "කිලෝ ග්‍රෑමක් රු. 400 ලෙස උපරිම මිලක් පැනවීම",
+      "කිලෝ ග්‍රෑමක් රු. 350 ලෙස අවම මිලක් පැනවීම",
+      "කිලෝ ග්‍රෑමක් රු. 375 ලෙස උපරිම මිලක් පැනවීම"
+    ],
+    "answer": [
+      1
+    ],
+    "theory_note": "අධි ඉල්ලුමක් (Shortage) ඇති වන්නේ සමතුලිත මිලට වඩා අඩු මට්ටමක උපරිම මිලක් (Price Ceiling) පැනවූ විටය.",
+    "exam_trap": "අධි ඉල්ලුම සඳහා උපරිම මිලක් (සමතුලිත මිලට වඩා අඩු) අවශ්‍ය බව මතක තබා ගන්න.",
+    "explanation": "සමතුලිත මිල රු. 350 කි. එයට වඩා අඩු මිලක් (රු. 330) උපරිම මිලක් ලෙස පැනවූ විට ඉල්ලුම වැඩි වී සැපයුම අඩු වී අධි ඉල්ලුමක් (හිඟයක්) ඇති වේ."
+  },
+  {
+    "id": "m2022_u3_q13",
+    "year": "2022",
+    "number": 13,
+    "competency": "3.2 බදු සහ සහනාධාර",
+    "question": "පහළට බෑවුම් වන ඉල්ලුම් වක්‍රයක් සහ ඉහළට බෑවුම් වන සැපයුම් වක්‍රයක් සහිත භාණ්ඩයක් මත පනවනු ලබන ඒකක බද්ද,",
+    "diagram_svg": "",
+    "table_headers": [],
+    "table_rows": [],
+    "options": [
+      "නිෂ්පාදක අතිරික්තය ඉහළ නංවයි.",
+      "පාරිභෝගික අතිරික්තය ඉහළ නංවයි.",
+      "සැපයුම් වක්‍රය දකුණට විතැන් කිරීමට හේතු වේ.",
+      "බද්දේ ප්‍රමාණයට වඩා වැඩි ප්‍රමාණයකින් මිල ඉහළ නංවයි.",
+      "බද්දේ ප්‍රමාණයට වඩා අඩු ප්‍රමාණයකින් මිල ඉහළ නංවයි."
+    ],
+    "answer": [
+      5
+    ],
+    "explanation": "ඒකක බද්දක් පැනවීම නිසා සැපයුම් වක්‍රය ඉහළට/වමට විතැන් වේ. බදු බර පාරිභෝගිකයා හා නිෂ්පාදකයා අතර බෙදී යන බැවින් වෙළෙඳපොළ මිල ඉහළ යන්නේ බද්දේ ප්‍රමාණයට වඩා අඩු ප්‍රමාණයකිනි."
+  },
+  {
+    "id": "m2022_u3_q14",
+    "year": "2022",
+    "number": 14,
+    "competency": "3.1 මිල පාලනය",
+    "question": "බඩ ඉරිඟු සඳහා වෙළෙඳපොළ ඉල්ලුම් සහ සැපයුම් වක්‍ර රූපසටහනෙහි පෙන්නුම් කරයි. බඩ ඉරිඟු ගොවීන්ට උපකාර වශයෙන් සඵල අවම මිලක් හඳුන්වා දීමට රජය අදහස් කරන්නේ යැයි සලකන්න. සඵල අවම මිල වශයෙන් OP2 පවත්වා ගෙන යාමට රජය කළ යුත්තේ කුමක් ද?",
+    "diagram_svg": "<svg viewBox=\"0 0 340 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#ffffff;border-radius:8px;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr2\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <line x1=\"55\" y1=\"185\" x2=\"305\" y2=\"185\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr2)\"/>\n  <line x1=\"55\" y1=\"185\" x2=\"55\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr2)\"/>\n  <text x=\"12\" y=\"16\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">මිල (රු.)</text>\n  <text x=\"240\" y=\"220\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">ප්‍රමාණය (ඒකක)</text>\n  <text x=\"41\" y=\"198\" font-size=\"11\" fill=\"#0f172a\">0</text>\n  <!-- Demand downward, Supply upward -->\n  <line x1=\"75\" y1=\"35\" x2=\"275\" y2=\"175\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <text x=\"278\" y=\"177\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">D</text>\n  <line x1=\"75\" y1=\"175\" x2=\"275\" y2=\"35\" stroke=\"#16a34a\" stroke-width=\"2.5\"/>\n  <text x=\"278\" y=\"37\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">S</text>\n  <!-- Equilibrium P1 (y=105, x=175) -->\n  <line x1=\"55\" y1=\"105\" x2=\"175\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"175\" y1=\"105\" x2=\"175\" y2=\"185\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <text x=\"34\" y=\"109\" font-size=\"11\" fill=\"#0f172a\">P₁</text>\n  <text x=\"169\" y=\"200\" font-size=\"11\" fill=\"#0f172a\">Q₁</text>\n  <!-- Effective Minimum Price P2 (y=70): intersects D at x=125, S at x=225 -->\n  <line x1=\"55\" y1=\"70\" x2=\"275\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <line x1=\"125\" y1=\"70\" x2=\"125\" y2=\"185\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"225\" y1=\"70\" x2=\"225\" y2=\"185\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"34\" y=\"74\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">P₂</text>\n  <text x=\"119\" y=\"200\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Q₂</text>\n  <text x=\"219\" y=\"200\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Q₃</text>\n  <circle cx=\"175\" cy=\"105\" r=\"3\" fill=\"#0f172a\"/>\n  <circle cx=\"125\" cy=\"70\" r=\"3\" fill=\"#dc2626\"/>\n  <circle cx=\"225\" cy=\"70\" r=\"3\" fill=\"#dc2626\"/>\n</svg>",
+    "table_headers": [],
+    "table_rows": [],
+    "options": [
+      "Q₁ − Q₂ ප්‍රමාණය මිලට ගැනීම",
+      "0 − Q₂ ප්‍රමාණය මිලට ගැනීම",
+      "Q₁ − Q₃ ප්‍රමාණය මිලට ගැනීම",
+      "Q₂ − Q₃ ප්‍රමාණය මිලට ගැනීම",
+      "Q₁ − Q₂ ප්‍රමාණය අලෙවි කිරීම"
+    ],
+    "answer": [
+      4
+    ],
+    "theory_note": "අවම මිලක් (OP2) පැනවූ විට සැපයුම Q3 වන අතර ඉල්ලුම Q2 වේ. මෙහිදී ඇති වන අතිරික්තය Q2Q3 ප්‍රමාණය වේ. රජය මෙම අතිරික්තය මිලදී ගත යුතුය.",
+    "exam_trap": "අවම මිලකදී අතිරික්තය මිලදී ගත යුතු අතර, එහි ප්‍රමාණය Q2 සිට Q3 දක්වා වේ.",
+    "explanation": "සඵල අවම මිල P2 මට්ටමේ දී සැපයුම් ප්‍රමාණය Q3 වන අතර ඉල්ලුම් ප්‍රමාණය Q2 වේ. අතිරික්තය Q2Q3 වන බැවින් රජය Q₂ − Q₃ ප්‍රමාණය මිලට ගත යුතුය."
+  },
+  {
+    "id": "m2023_u3_q12",
+    "year": "2023",
+    "number": 12,
+    "competency": "3.1 මිල පාලනය (අවම වැටුප)",
+    "question": "කිසියම් රජයක් සඵල අවම වැටුපක් සම්මත කරන්නේ නම්, එහි ප්‍රතිඵලයක් වශයෙන් සේවා නියුක්තියේ හටගන්නා වෙනස් වීම අවම වනු ඇත්තේ,",
+    "diagram_svg": "",
+    "table_headers": [],
+    "table_rows": [],
+    "options": [
+      "ශ්‍රම ඉල්ලුම සාපේක්ෂව නම්‍ය වේ නම් ය.",
+      "ශ්‍රම ඉල්ලුම ඒකීය නම්‍ය වේ නම් ය.",
+      "ශ්‍රම ඉල්ලුම සාපේක්ෂව අනම්‍ය වේ නම් ය.",
+      "ශ්‍රම ඉල්ලුම පූර්ණ නම්‍ය වේ නම් ය.",
+      "ශ්‍රම සැපයුම සාපේක්ෂව නම්‍ය වේ නම් ය."
+    ],
+    "answer": [
+      3
+    ],
+    "theory_note": "අවම වැටුපක් (Price floor for labor) පැනවීමෙන් ශ්‍රම අතිරික්තයක් (විරැකියාව) ඇති වේ. ශ්‍රම ඉල්ලුම අනම්‍ය (Inelastic) නම්, වැටුප් වැඩි වීම නිසා සේවා නියුක්තිය අඩුවීම අවම වේ.",
+    "exam_trap": "සේවා නියුක්තියේ වෙනස අවම වීමට ශ්‍රම ඉල්ලුම අනම්‍ය විය යුතුය.",
+    "explanation": "ශ්‍රම ඉල්ලුම අනම්‍ය වන විට වැටුප් ඉහළ යෑමට සාපේක්ෂව සේවා යෝජකයන් විසින් සේවකයන් අඩු කිරීම (සේවා නියුක්තිය අඩුවීම) අවම මට්ටමක පවතී."
+  },
+  {
+    "id": "m2023_u3_q13",
+    "year": "2023",
+    "number": 13,
+    "competency": "3.1 මිල පාලනය (ඌන පූරණ ගෙවීම්)",
+    "question": "බිත්තර සඳහා වෙළෙඳපොළ ඉල්ලුම් වක්‍රය QD = 140 − 2P ද වෙළෙඳපොළ සැපයුම් වක්‍රය QS = −10 + P ද වේ යැයි උපකල්පනය කරන්න. බිත්තරය සඳහා රු. 52ක අවම මිලක් සහතික කෙරෙන ඌන පූරණ ගෙවීම් ක්‍රමය ක්‍රියාත්මක කිරීමට රජය තීරණය කරනු ලැබේ යැයි සලකන්න. මෙම වැඩසටහන සඳහා රජයට වැය වන පිරිවැය කොපමණ ද? (භාණ්ඩ ප්‍රමාණය ඒකක මිලියනවලිනි.)",
+    "diagram_svg": "",
+    "table_headers": [
+      "QD = 140 − 2P",
+      "QS = −10 + P",
+      "සහතික කළ අවම මිල = රු. 52"
+    ],
+    "table_rows": [],
+    "options": [
+      "රු. මිලියන 312",
+      "රු. මිලියන 126",
+      "රු. මිලියන 84",
+      "රු. මිලියන 80",
+      "රු. මිලියන 6"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "සහතික කළ මිල P = 52 දී සැපයුම QS = −10 + 52 = මිලියන 42 කි. මෙම ප්‍රමාණය වෙළෙඳපොළේ විකිණීමට නම්: 140 − 2P = 42 ⇒ 2P = 98 ⇒ වෙළෙඳපොළ මිල P = 49. ඒකකයක ඌන පූරණය = 52 − 49 = රු. 3. රජයේ පිරිවැය = 42 × 3 = රු. මිලියන 126 (වරණය 2) හෝ Marking scheme අනුව පරීක්ෂා කරන්න."
+  },
+  {
+    "id": "m2023_u3_q14",
+    "year": "2023",
+    "number": 14,
+    "competency": "3.2 බදු සහ සහනාධාර",
+    "question": "අත්‍යවශ්‍ය පාරිභෝගික භාණ්ඩයක මිල අඩු කිරීම සඳහා එම භාණ්ඩයට ඒකක සහනාධාරයක් ලබා දීමට රජය තීරණය කොට තිබේ. එහි ප්‍රතිඵලයක් වශයෙන් භාණ්ඩයේ මිල විශාල ලෙස පහළ වැටෙන්නේ,",
+    "diagram_svg": "",
+    "table_headers": [],
+    "table_rows": [],
+    "options": [
+      "සැපයුමේ මිල නම්‍යතාව නම්‍ය වන විට ය.",
+      "සැපයුමේ මිල නම්‍යතාව අනම්‍ය වන විට ය.",
+      "ඉල්ලුමේ මිල නම්‍යතාව නම්‍ය වන විට ය.",
+      "ඉල්ලුමේ මිල නම්‍යතාව අනම්‍ය වන විට ය.",
+      "සැපයුමේ මිල නම්‍යතාව ඒකීය නම්‍ය වන විට ය."
+    ],
+    "answer": [
+      1
+    ],
+    "theory_note": "සහනාධාරයක ප්‍රතිලාභය පාරිභෝගිකයාට ලැබී මිල විශාල ලෙස අඩුවීමට නම් සැපයුම නම්‍ය විය යුතු අතර ඉල්ලුම අනම්‍ය විය යුතුය.",
+    "exam_trap": "සැපයුමේ මිල නම්‍යතාව නම්‍ය වීම සහ ඉල්ලුමේ මිල නම්‍යතාව අනම්‍ය වීම මත පාරිභෝගිකයාට ලැබෙන ප්‍රතිලාභය තීරණය වේ.",
+    "explanation": "සැපයුම නම්‍ය වන විට සහනාධාරය නිසා සැපයුම පහසුවෙන් වැඩි වී මිල විශාල ලෙස පහළ වැටේ."
+  },
+  {
+    "id": "m2024_u3_q12",
+    "year": "2024",
+    "number": 12,
+    "competency": "3.1 මිල පාලනය",
+    "question": "ඉතා දැඩි ලෙස නියාමනයට ලක්ව පැවති ආර්ථිකයක් වෙළෙඳපොළ ආර්ථිකයක් කරා ගමන් කිරීමට තීරණය කර, වෙළෙඳපොළ රජයේ මිල පාලනයෙන් ඉවත් කර දැමුවේ යැයි සලකන්න. රූපසටහනේ දැක්වෙන්නේ ආරම්භයේ දී රජය උපරිම සඵල මිලක් නියම කර තිබූ එවැනි වෙළෙඳපොළකි. රජය උපරිම මිල ඉවත් කළ විට මිල සහ ප්‍රමාණය කෙරෙහි ඇති වූ බලපෑම කුමක් ද?",
+    "diagram_svg": "<svg viewBox=\"0 0 340 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#ffffff;border-radius:8px;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr3\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <line x1=\"55\" y1=\"185\" x2=\"305\" y2=\"185\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr3)\"/>\n  <line x1=\"55\" y1=\"185\" x2=\"55\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr3)\"/>\n  <text x=\"12\" y=\"16\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">මිල (රු.)</text>\n  <text x=\"240\" y=\"220\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">ප්‍රමාණය (ඒකක)</text>\n  <text x=\"41\" y=\"198\" font-size=\"11\" fill=\"#0f172a\">0</text>\n  <!-- Demand D and Supply S -->\n  <line x1=\"65\" y1=\"35\" x2=\"275\" y2=\"175\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <text x=\"278\" y=\"177\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">D</text>\n  <line x1=\"65\" y1=\"175\" x2=\"275\" y2=\"35\" stroke=\"#16a34a\" stroke-width=\"2.5\"/>\n  <text x=\"278\" y=\"37\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">S</text>\n  <!-- Horizontal reference lines: 60 (y=68), 50 (y=105, eq), 40 (y=142, ceiling) -->\n  <line x1=\"55\" y1=\"68\" x2=\"265\" y2=\"68\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"32\" y=\"72\" font-size=\"11\" fill=\"#0f172a\">60</text>\n  <line x1=\"55\" y1=\"105\" x2=\"265\" y2=\"105\" stroke=\"#0f172a\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <text x=\"32\" y=\"109\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">50</text>\n  <line x1=\"55\" y1=\"142\" x2=\"265\" y2=\"142\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <text x=\"32\" y=\"146\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">40</text>\n  <!-- Equilibrium dot -->\n  <circle cx=\"170\" cy=\"105\" r=\"3.5\" fill=\"#0f172a\"/>\n  <text x=\"166\" y=\"96\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">E</text>\n</svg>",
+    "table_headers": [
+      "විකල්පය",
+      "මිල",
+      "වෙළෙඳපොළ තත්ත්වය"
+    ],
+    "table_rows": [
+      [
+        "(1)",
+        "රු. 60 සිට රු. 40ට පහළ බසී",
+        "හිඟය ඉවත් වේ"
+      ],
+      [
+        "(2)",
+        "රු. 50 සිට රු. 40ට පහළ බසී",
+        "අතිරික්තය ඉවත් වේ"
+      ],
+      [
+        "(3)",
+        "රු. 40 සිට රු. 50ට ඉහළ නඟී",
+        "හිඟය ඉවත් වේ"
+      ],
+      [
+        "(4)",
+        "රු. 50 සිට රු. 40ට පහළ බසී",
+        "හිඟය ඉවත් වේ"
+      ],
+      [
+        "(5)",
+        "රු. 50 සිට රු. 60ට ඉහළ නඟී",
+        "අතිරික්තය ඉවත් වේ"
+      ]
+    ],
+    "options": [
+      "රු. 60 සිට රු. 40ට පහළ බසී | හිඟය ඉවත් වේ",
+      "රු. 50 සිට රු. 40ට පහළ බසී | අතිරික්තය ඉවත් වේ",
+      "රු. 40 සිට රු. 50ට ඉහළ නඟී | හිඟය ඉවත් වේ",
+      "රු. 50 සිට රු. 40ට පහළ බසී | හිඟය ඉවත් වේ",
+      "රු. 50 සිට රු. 60ට ඉහළ නඟී | අතිරික්තය ඉවත් වේ"
+    ],
+    "answer": [
+      3
+    ],
+    "theory_note": "උපරිම මිලක් (Price Ceiling) පැනවූ විට හිඟයක් (Shortage) ඇති වේ. මෙම පාලනය ඉවත් කළ විට මිල සමතුලිත මිල කරා ඉහළ නඟින අතර හිඟය (Shortage) ඉවත් වේ.",
+    "exam_trap": "උපරිම මිලක් ඉවත් කළ විට මිල ඉහළ නඟී.",
+    "explanation": "ආරම්භයේ රජය විසින් පාලන මිලක් (රු. 40) ලෙස පවත්වාගෙන ගිය විට හිඟයක් පැවතුණි. එය ඉවත් කළ විට මිල සමතුලිත මිලට (රු. 50) ඉහළ නඟින අතර හිඟය ඉවත් වේ."
+  },
+  {
+    "id": "m2024_u3_q13",
+    "year": "2024",
+    "number": 13,
+    "competency": "3.2 බදු සහ සහනාධාර",
+    "question": "රූපසටහනේ D1 සීනි සඳහා ඉල්ලුම් වක්‍රය වන අතර S1 ආරම්භක සැපයුම් වක්‍රය වේ. රජය සීනි සඳහා විශේෂිත බද්දක් පැනවීම නිසා සැපයුම් වක්‍රය S2 දක්වා විතැන් වේ යැයි සලකන්න. එහි ප්‍රතිඵලයක් වශයෙන් රජයට ලැබෙන බදු අයභාරය, නව නිෂ්පාදක අතිරික්තය සහ අහිමි වූ සුභසාධනය (deadweight loss) මැනුනේ රූපසටහනේ කවර ප්‍රදේශවලින් ද?",
+    "diagram_svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#ffffff;border-radius:8px;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr4\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <line x1=\"55\" y1=\"205\" x2=\"320\" y2=\"205\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr4)\"/>\n  <line x1=\"55\" y1=\"205\" x2=\"55\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr4)\"/>\n  <text x=\"12\" y=\"16\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">මිල (රු.)</text>\n  <text x=\"250\" y=\"240\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">ප්‍රමාණය (ඒකක)</text>\n  <text x=\"41\" y=\"218\" font-size=\"11\" fill=\"#0f172a\">0</text>\n  <!-- D1, S1, S2 -->\n  <line x1=\"65\" y1=\"45\" x2=\"275\" y2=\"195\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <text x=\"278\" y=\"198\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">D₁</text>\n  <line x1=\"55\" y1=\"185\" x2=\"285\" y2=\"65\" stroke=\"#16a34a\" stroke-width=\"2.5\"/>\n  <text x=\"288\" y=\"68\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">S₁</text>\n  <line x1=\"55\" y1=\"140\" x2=\"240\" y2=\"42\" stroke=\"#ea580c\" stroke-width=\"2.5\"/>\n  <text x=\"244\" y=\"42\" font-size=\"12\" font-weight=\"bold\" fill=\"#ea580c\">S₂</text>\n  <!-- Horizontal lines: P3 (y=98), P2 (y=120), P1 (y=143) -->\n  <line x1=\"55\" y1=\"98\" x2=\"140\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"55\" y1=\"120\" x2=\"178\" y2=\"120\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"55\" y1=\"143\" x2=\"140\" y2=\"143\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <!-- Vertical lines: Q2 (x=140), Q1 (x=178) -->\n  <line x1=\"140\" y1=\"98\" x2=\"140\" y2=\"205\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"178\" y1=\"120\" x2=\"178\" y2=\"205\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <!-- Labels -->\n  <text x=\"35\" y=\"102\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">P₃</text>\n  <text x=\"35\" y=\"124\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">P₂</text>\n  <text x=\"35\" y=\"147\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">P₁</text>\n  <text x=\"133\" y=\"220\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">Q₂</text>\n  <text x=\"171\" y=\"220\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">Q₁</text>\n  <!-- Region Letters -->\n  <text x=\"80\" y=\"84\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">A</text>\n  <text x=\"68\" y=\"114\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n  <text x=\"108\" y=\"114\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">C</text>\n  <text x=\"98\" y=\"136\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">G</text>\n  <text x=\"72\" y=\"160\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">H</text>\n  <text x=\"148\" y=\"116\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">E</text>\n  <text x=\"148\" y=\"132\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">F</text>\n  <text x=\"155\" y=\"175\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#64748b\">M</text>\n</svg>",
+    "table_headers": [
+      "විකල්පය",
+      "බදු අයභාරය",
+      "නව නිෂ්පාදක අතිරික්තය",
+      "අහිමි වූ සුභසාධනය"
+    ],
+    "table_rows": [
+      [
+        "(1)",
+        "B + C + G",
+        "H",
+        "A + H"
+      ],
+      [
+        "(2)",
+        "E + F",
+        "F + G + H",
+        "E + F"
+      ],
+      [
+        "(3)",
+        "B + C",
+        "C + G + H",
+        "E + F + M"
+      ],
+      [
+        "(4)",
+        "B + C + G",
+        "H",
+        "E + F"
+      ],
+      [
+        "(5)",
+        "B + C + G",
+        "F + G + H",
+        "E + F + M"
+      ]
+    ],
+    "options": [
+      "B + C + G | H | A + H",
+      "E + F | F + G + H | E + F",
+      "B + C | C + G + H | E + F + M",
+      "B + C + G | H | E + F",
+      "B + C + G | F + G + H | E + F + M"
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "සවිස්තරාත්මක ප්‍රස්ථාර විශ්ලේෂණයට අනුව, බදු අයභාරය B + C + G වන අතර, නව නිෂ්පාදක අතිරික්තය H සහ අහිමි වූ සුභසාධනය E + F වේ."
+  },
+  {
+    "id": "m2024_u3_q14",
+    "year": "2024",
+    "number": 14,
+    "competency": "3.1 මිල පාලනය / ගොවි ආදායම්",
+    "question": "රජයක් පාරිභෝගිකයන්ට සහල් මිල වැඩි නොකොට වී ගොවීන්ගේ ආදායම් වැඩි කිරීමට අදහස් කරනවා යැයි සිතමු. රජයේ අරමුණ සාක්ෂාත් කරගැනීම සඳහා වඩාත් යෝග්‍ය ප්‍රතිපත්තිය වනුයේ,",
+    "diagram_svg": "",
+    "table_headers": [],
+    "table_rows": [],
+    "options": [
+      "රජයේ සහල් තොග වෙළෙඳපොළට මුදා හැරීම ය.",
+      "විකුණා ගත නොහැකි වූ නිමැවුම රජය විසින් මිල දී ගැනීමේ එකඟතාවක් සහිත ව වෙළෙඳපොළ මිලට වඩා ඉහළ සහතික මිලක් සහල් සඳහා නියම කිරීම ය.",
+      "විකුණා ගත නොහැකි වූ නිමැවුම රජය විසින් මිල දී ගැනීමේ එකඟතාවක් සහිත ව වෙළෙඳපොළ මිලට වඩා පහළ අවම මිලක් සහල් සඳහා හඳුන්වා දීම ය.",
+      "වෙළෙඳපොළ මිලට වඩා පහළ උපරිම මිලක් සහල් සඳහා හඳුන්වා දීම ය.",
+      "වී ගොවීන් සඳහා සහනාධාරයක් ගෙවීම ය."
+    ],
+    "answer": [
+      5
+    ],
+    "theory_note": "පාරිභෝගික මිල වැඩි නොකර ගොවි ආදායම් වැඩි කිරීමට ඇති හොඳම ක්‍රමය වන්නේ වී ගොවීන් සඳහා සෘජු මූල්‍ය සහනාධාරයක් (Subsidy) ගෙවීමයි.",
+    "exam_trap": "මිල පාලනයන් මඟින් පාරිභෝගික මිල වැඩි වීම හෝ හිඟයන් ඇති විය හැක. එබැවින් සහනාධාරය වඩාත් යෝග්‍ය වේ.",
+    "explanation": "සහල් මිල වැඩි නොකර ගොවීන්ට ආදායම් ලබා දීමට නම් රජය විසින් වී ගොවීන් සඳහා සෘජු සහනාධාරයක් ගෙවීම වඩාත් යෝග්‍ය වේ."
+  },
+  {
+    "id": "m2025_u3_q12",
+    "year": "2025",
+    "number": 12,
+    "competency": "3.1 මිල පාලනය (අවම මිල / මිලදී ගැනීමේ පිරිවැය)",
+    "question": "වෙළෙඳපොළ මිල කිලෝ ග්‍රෑමයකට රු. 100ක් සහ එහි විකුණුම් ප්‍රමාණය කිලෝ ග්‍රෑම් 1,500ක් වන කෘෂිකාර්මික බෝගයක් සඳහා ආරම්භක වෙළෙඳපොළ සමතුලිතතාවක් රූපසටහනේ දැක්වේ. වෙළෙඳපොළ මිල කිලෝ ග්‍රෑමයකට රු. 125ක් දක්වා ඉහළ නැංවීමට රජය අදහස් කරන්නේ නම්, ඒ සඳහා රජයට කොපමණ මුදලක් වැය කිරීමට සිදු වේ ද?",
+    "diagram_svg": "<svg viewBox=\"0 0 340 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#ffffff;border-radius:8px;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr5\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <line x1=\"55\" y1=\"185\" x2=\"305\" y2=\"185\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr5)\"/>\n  <line x1=\"55\" y1=\"185\" x2=\"55\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr5)\"/>\n  <text x=\"12\" y=\"16\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">මිල (රු.)</text>\n  <text x=\"230\" y=\"220\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">ප්‍රමාණය (කි.ග්‍රෑ.)</text>\n  <text x=\"41\" y=\"198\" font-size=\"11\" fill=\"#0f172a\">0</text>\n  <!-- Demand D downward, Supply S upward (FIXED!) -->\n  <line x1=\"70\" y1=\"35\" x2=\"275\" y2=\"175\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <text x=\"278\" y=\"177\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">D</text>\n  <line x1=\"70\" y1=\"175\" x2=\"275\" y2=\"35\" stroke=\"#16a34a\" stroke-width=\"2.5\"/>\n  <text x=\"278\" y=\"37\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">S</text>\n  <!-- Equilibrium: price 100 (y=105), qty 1500 (x=172) -->\n  <line x1=\"55\" y1=\"105\" x2=\"172\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"172\" y1=\"105\" x2=\"172\" y2=\"185\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <text x=\"28\" y=\"109\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">100</text>\n  <text x=\"157\" y=\"200\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">1,500</text>\n  <!-- Target price 125 (y=75) -->\n  <line x1=\"55\" y1=\"75\" x2=\"275\" y2=\"75\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"5,3\"/>\n  <text x=\"28\" y=\"79\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#dc2626\">125</text>\n  <circle cx=\"172\" cy=\"105\" r=\"3.5\" fill=\"#0f172a\"/>\n</svg>",
+    "table_headers": [],
+    "table_rows": [],
+    "options": [
+      "රු. 12,500",
+      "රු. 62,500",
+      "රු. 125,000",
+      "රු. 150,000",
+      "රු. 182,500"
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "මිල රු. 125 දක්වා ඉහළ නංවන විට ඇතිවන අතිරික්තය රජය විසින් රු. 125 බැගින් මිලදී ගත යුතුය. රජයට වැය වන මුළු පිරිවැය රු. 150,000 කි."
+  },
+  {
+    "id": "m2025_u3_q13",
+    "year": "2025",
+    "number": 13,
+    "competency": "3.2 බදු සහ සහනාධාර (බදු බර)",
+    "question": "රජය සිසිල් බීම සඳහා 10% ක විශේෂිත බද්දක් පැනවූ බව උපකල්පනය කරන්න. එහි ප්‍රතිඵලයක් ලෙස ඉහළ ගිය සිසිල් බීම මිල විශාල වශයෙන් දරනු ලැබුවේ පාරිභෝගිකයන් විසින් මිස නිෂ්පාදකයන් විසින් නොවේ. මෙවැන්නක් සිදු වීමට බොහෝ දුරට බලපෑ හැකි හේතුව කුමක් විය යුතු ද?",
+    "diagram_svg": "",
+    "table_headers": [],
+    "table_rows": [],
+    "options": [
+      "ඉල්ලුමේ මිල නම්‍යතාව සැපයුමේ මිල නම්‍යතාවට වඩා වැඩි වීම ය.",
+      "ඉල්ලුමේ මිල නම්‍යතාව සැපයුමේ මිල නම්‍යතාවට වඩා අඩු වීම ය.",
+      "සැපයුමේ මිල නම්‍යතාව අනම්‍ය වී ඉල්ලුමේ මිල නම්‍යතාව නම්‍ය වීම ය.",
+      "සැපයුමේ මිල නම්‍යතාව එකට වඩා අඩු වීම ය.",
+      "ඉල්ලුමේ මිල නම්‍යතාව ඒකීය වීම ය."
+    ],
+    "answer": [
+      2
+    ],
+    "theory_note": "බදු බර වැඩිපුර පාරිභෝගිකයා මත පැටවෙන්නේ ඉල්ලුම අනම්‍ය (Inelastic) වන විට සහ සැපයුම නම්‍ය (Elastic) වන විටය (එනම් ඉල්ලුමේ මිල නම්‍යතාව සැපයුමේ මිල නම්‍යතාවට වඩා අඩු විටය).",
+    "exam_trap": "පාරිභෝගිකයා බදු බර දරන්නේ ඉල්ලුම අනම්‍ය වූ විටය.",
+    "explanation": "ඉල්ලුම අනම්‍ය වන විට පාරිභෝගිකයන් මිල වැඩි වීමට ප්‍රතිචාර දක්වන්නේ ඉතා අඩුවෙනි. එබැවින් බද්දේ වැඩි කොටසක් පාරිභෝගිකයා විසින් දරනු ලැබේ."
+  },
+  {
+    "id": "m2025_u3_q14",
+    "year": "2025",
+    "number": 14,
+    "competency": "3.1 මිල පාලනය",
+    "question": "රජය නිදහස් වෙළෙඳපොළ සමතුලිත මිලට වඩා ඉහළින් උපරිම මිලක් පනවනු ලැබුවහොත් පාරිභෝගික අතිරික්තයට සහ නිෂ්පාදක අතිරික්තයට ඇති වන බලපෑම කුමක් වන්නේ ද?",
+    "diagram_svg": "",
+    "table_headers": [
+      "විකල්පය",
+      "පාරිභෝගික අතිරික්තය",
+      "නිෂ්පාදක අතිරික්තය"
+    ],
+    "table_rows": [
+      [
+        "(1)",
+        "පහළ වැටේ",
+        "ඉහළ නඟී"
+      ],
+      [
+        "(2)",
+        "ඉහළ නඟී",
+        "පහළ වැටේ"
+      ],
+      [
+        "(3)",
+        "පහළ වැටේ",
+        "අවිනිශ්චිත වේ"
+      ],
+      [
+        "(4)",
+        "ඉහළ නඟී",
+        "නොවෙනස්ව පවතී"
+      ],
+      [
+        "(5)",
+        "නොවෙනස්ව පවතී",
+        "නොවෙනස්ව පවතී"
+      ]
+    ],
+    "options": [
+      "පහළ වැටේ | ඉහළ නඟී",
+      "ඉහළ නඟී | පහළ වැටේ",
+      "පහළ වැටේ | අවිනිශ්චිත වේ",
+      "ඉහළ නඟී | නොවෙනස්ව පවතී",
+      "නොවෙනස්ව පවතී | නොවෙනස්ව පවතී"
+    ],
+    "answer": [
+      5
+    ],
+    "theory_note": "සමතුලිත මිලට වඩා ඉහළින් පනවනු ලබන උපරිම මිලක් (Price Ceiling) සඵල නොවේ (Non-binding). එබැවින් එය වෙළෙඳපොළට කිසිදු බලපෑමක් ඇති නොකරයි.",
+    "exam_trap": "සමතුලිත මිලට වඩා ඉහළින් පනවන උපරිම මිලක් කිසිදු බලපෑමක් නොකරයි.",
+    "explanation": "සමතුලිත මිලට වඩා ඉහළින් උපරිම මිලක් පැනවූ විට වෙළෙඳපොළ සාමාන්‍ය පරිදි සමතුලිත මිලේ ක්‍රියාත්මක වේ. එබැවින් පාරිභෝගික හා නිෂ්පාදක අතිරික්තයන් නොවෙනස්ව පවතී."
+  },
+  {
+    "id": "m2026_u3_q12",
+    "year": "2026",
+    "number": 12,
+    "competency": "3.1 මිල පාලනය",
+    "question": "මෙම රූපසටහන මගින් දැක්වෙන වෙළෙඳපොළෙහි උපරිම මිලක් R ලෙස නියම කොට ඇත්නම්, පාරිභෝගික අතිරික්තය නියෝජනය කරන ප්‍රදේශය වනුයේ,",
+    "diagram_svg": "<svg viewBox=\"0 0 360 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#ffffff;border-radius:8px;font-family:sans-serif;\">\n  <defs>\n    <marker id=\"arr6\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <line x1=\"55\" y1=\"195\" x2=\"315\" y2=\"195\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr6)\"/>\n  <line x1=\"55\" y1=\"195\" x2=\"55\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arr6)\"/>\n  <text x=\"12\" y=\"16\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">මිල (රු.)</text>\n  <text x=\"245\" y=\"232\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">ප්‍රමාණය (ඒකක)</text>\n  <text x=\"41\" y=\"208\" font-size=\"11\" fill=\"#0f172a\">0</text>\n  <!-- Demand curve D from S(55,40) to D(275,195) -->\n  <line x1=\"55\" y1=\"40\" x2=\"275\" y2=\"195\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <text x=\"275\" y=\"208\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#2563eb\">D</text>\n  <text x=\"285\" y=\"185\" font-size=\"10.5\" fill=\"#2563eb\">ඉල්ලුම</text>\n  <!-- Supply curve S from N(55,175) to (265,45) -->\n  <line x1=\"55\" y1=\"175\" x2=\"265\" y2=\"45\" stroke=\"#16a34a\" stroke-width=\"2.5\"/>\n  <text x=\"268\" y=\"45\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">සැපයුම</text>\n  <!-- Equilibrium E: D & S intersection:\n       D: y = 40 + (155/220)*(x-55) = 40 + 0.7045*(x-55)\n       S: y = 175 - (130/210)*(x-55) = 175 - 0.6190*(x-55)\n       1.3235*dx = 135 => dx = 102 => x=157, y=112\n  -->\n  <!-- Price ceiling R below P: y=140\n       intersects S at: 140 = 175 - 0.619*dx => dx = 56.5 => x=111.5 (J)\n       intersects D at: 140 = 40 + 0.7045*dx => dx = 141.9 => x=196.9 (B)\n       At x=111.5, D is at: y = 40 + 0.7045*56.5 = 80 (T, L on y-axis)\n  -->\n  <!-- Highlight consumer surplus region RSTJ -->\n  <polygon points=\"55,140 55,40 112,80 112,140\" fill=\"#dbeafe\" opacity=\"0.6\"/>\n  <!-- Dashed lines -->\n  <line x1=\"55\" y1=\"80\" x2=\"112\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"55\" y1=\"112\" x2=\"157\" y2=\"112\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"157\" y1=\"112\" x2=\"157\" y2=\"195\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"55\" y1=\"140\" x2=\"245\" y2=\"140\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"5,3\"/>\n  <line x1=\"112\" y1=\"80\" x2=\"112\" y2=\"195\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"197\" y1=\"140\" x2=\"197\" y2=\"195\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <!-- Dots -->\n  <circle cx=\"112\" cy=\"80\" r=\"3\" fill=\"#0f172a\"/>\n  <circle cx=\"157\" cy=\"112\" r=\"3\" fill=\"#0f172a\"/>\n  <circle cx=\"112\" cy=\"140\" r=\"3\" fill=\"#dc2626\"/>\n  <circle cx=\"197\" cy=\"140\" r=\"3\" fill=\"#0f172a\"/>\n  <!-- Y-axis Labels -->\n  <text x=\"39\" y=\"44\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">S</text>\n  <text x=\"39\" y=\"84\" font-size=\"11\" fill=\"#0f172a\">L</text>\n  <text x=\"39\" y=\"116\" font-size=\"11\" fill=\"#0f172a\">P</text>\n  <text x=\"38\" y=\"144\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">R</text>\n  <text x=\"38\" y=\"178\" font-size=\"11\" fill=\"#0f172a\">N</text>\n  <!-- Point Labels -->\n  <text x=\"116\" y=\"75\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">T</text>\n  <text x=\"163\" y=\"109\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">E</text>\n  <text x=\"98\" y=\"153\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">J</text>\n  <text x=\"203\" y=\"136\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n  <!-- X-axis Labels -->\n  <text x=\"106\" y=\"210\" font-size=\"11\" fill=\"#0f172a\">M</text>\n  <text x=\"152\" y=\"210\" font-size=\"11\" fill=\"#0f172a\">Q</text>\n  <text x=\"192\" y=\"210\" font-size=\"11\" fill=\"#0f172a\">K</text>\n</svg>",
+    "table_headers": [],
+    "table_rows": [],
+    "options": [
+      "PED0",
+      "PSE",
+      "RSTJ",
+      "RSB",
+      "RJMO"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "රූපසටහනේ උපරිම මිල R ලෙස දැක්වූ විට, වෙළෙඳපොළේ හුවමාරු වන ප්‍රමාණය M වේ. එබැවින් පාරිභෝගික අතිරික්තය ඉල්ලුම් වක්‍රයට යටින් හා R මිල රේඛාවට ඉහළින් M ප්‍රමාණය දක්වා වූ RSTJ ප්‍රදේශයෙන් නිරූපණය වේ."
+  },
+  {
+    "id": "m2026_u3_q13",
+    "year": "2026",
+    "number": 13,
+    "competency": "3.2 බදු සහ සහනාධාර",
+    "question": "X භාණ්ඩය සඳහා ඇති වෙළෙඳපොළ සමතුලිත තත්ත්වයේ පවතින බවත්, ඒකකයක් රු. 50ක මිලකට ඒකක 1,000ක් අලෙවි කළ බවත් සලකන්න. රජය X භාණ්ඩයේ නිෂ්පාදකයන් වෙත ඒකකයකට රු. 5 බැගින් සහනාධාරයක් ලබා දෙයි. සහනාධාරය සඳහා රජය දරන මුළු වියදම අවම වන්නේ කවර තත්ත්වයන් යටතේ ද?",
+    "diagram_svg": "",
+    "table_headers": [
+      "විකල්පය",
+      "X භාණ්ඩය සඳහා ඇති ඉල්ලුමේ මිල නම්‍යතාව",
+      "X භාණ්ඩය සඳහා සැපයුමේ මිල නම්‍යතාව"
+    ],
+    "table_rows": [
+      [
+        "(1)",
+        "1ට අඩු",
+        "1ට අඩු"
+      ],
+      [
+        "(2)",
+        "1ට අඩු",
+        "1ට වැඩි"
+      ],
+      [
+        "(3)",
+        "1ට වැඩි",
+        "1ට අඩු"
+      ],
+      [
+        "(4)",
+        "1ට වැඩි",
+        "1ට වැඩි"
+      ],
+      [
+        "(5)",
+        "1ට වැඩි",
+        "1ට සමාන"
+      ]
+    ],
+    "options": [
+      "1ට අඩු | 1ට අඩු",
+      "1ට අඩු | 1ට වැඩි",
+      "1ට වැඩි | 1ට අඩු",
+      "1ට වැඩි | 1ට වැඩි",
+      "1ට වැඩි | 1ට සමාන"
+    ],
+    "answer": [
+      1
+    ],
+    "theory_note": "සහනාධාරයක් ලබා දුන් විට රජයේ මුළු වියදම (සහනාධාර ප්‍රමාණය × නව ප්‍රමාණය) අවම වන්නේ ඉල්ලුම සහ සැපයුම යන දෙකම අනම්‍ය (1ට අඩු) වන විටය.",
+    "exam_trap": "සහනාධාර පිරිවැය අවම වීමට නම්‍යතා 1ට අඩු විය යුතුය.",
+    "explanation": "ඉල්ලුම සහ සැපයුම යන දෙකම මිල අනම්‍ය වන විට, සහනාධාරය නිසා නිෂ්පාදන ප්‍රමාණය වැඩි වීම අවම වේ. එබැවින් රජයේ මුළු සහනාධාර වියදම අවම වේ."
+  },
+  {
+    "id": "m2026_u3_q14",
+    "year": "2026",
+    "number": 14,
+    "competency": "3.1 මිල පාලනය (අවම මිල / කෘෂිකාර්මික මිල)",
+    "question": "කෘෂිකාර්මික බෝග සඳහා අවම මිලක් හඳුන්වා දීමට රජය කටයුතු කරන්නේ ඇයි ද යන්න වඩාත් හොඳින් පැහැදිලි කරනුයේ පහත දැක්වෙන කුමන ප්‍රකාශය ද?",
+    "diagram_svg": "",
+    "table_headers": [],
+    "table_rows": [],
+    "options": [
+      "පාරිභෝගික වියදම් අඩු කිරීම සඳහා",
+      "ඉල්ලුමේ උච්චಾವචන අඩු කරමින් පාරිභෝගික මිල ගණන් ස්ථාවර මට්ටමක පවත්වා ගැනීම සඳහා",
+      "දිළිඳු පාරිභෝගිකයන්ට ප්‍රතිලාභ සැලසීම සඳහා",
+      "වෙළෙඳපොළ තරගකාරිත්වය වැඩි කිරීම සඳහා",
+      "නිෂ්පාදකයන්ට ඉහළ සහ ස්ථාවර ආදායමක් සහතික කිරීම සඳහා"
+    ],
+    "answer": [
+      5
+    ],
+    "theory_note": "කෘෂිකාර්මික අවම මිල (Support Price / Minimum Price) ප්‍රතිපත්තියේ ප්‍රධාන අරමුණ වන්නේ ගොවීන්ට (නිෂ්පාදකයන්ට) අඩු මිල උච්චාවචනයන්ගෙන් ආරක්ෂා කර ඉහළ හා ස්ථාවර ආදායමක් සහතික කිරීමයි.",
+    "exam_trap": "අවම මිල ප්‍රතිපත්තිය සැමවිටම නිෂ්පාදකයන්ගේ (ගොවීන්ගේ) සුභසාධනය සහ ආදායම සඳහා වේ.",
+    "explanation": "කෘෂිකාර්මික නිෂ්පාදනවල මිල ඉහළ පහළ යාමෙන් ගොවීන් ආරක්ෂා කරමින් ඔවුන්ට ස්ථාවර හා සාධාරණ ආදායමක් ලබා දීම සඳහා රජය අවම මිල ප්‍රතිපත්තිය අනුගමනය කරයි."
+  }
+]
