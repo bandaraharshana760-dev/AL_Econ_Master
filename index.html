@@ -2607,7 +2607,7 @@
         const hasHeaders = rawHeaders.length > 0;
         const hasPipes = m.options.some(opt => String(opt).includes('|'));
 
-        if (hasHeaders || hasPipes) {
+        if (hasPipes) {
           const maxParts = Math.max(...m.options.map(opt => String(opt).split('|').length), 1);
           let firstColLabel = '';
           let dataHeaders = rawHeaders;
