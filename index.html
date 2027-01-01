@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="si" data-theme="dark">
+<html lang="si"
+ data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -595,7 +596,7 @@
       background: rgba(56, 189, 248, 0.10); font-family: monospace; font-size: 12px; color: var(--primary);
     }
 
-    /* ================= MCQs EXAM SIMULATOR ================= */
+    /* ================= MCQS EXAM SIMULATOR ================= */
     .mcq-sticky-bar {
       position: sticky;
       top: 66px;
@@ -682,6 +683,33 @@
     .opt-btn.correct .opt-num { background: var(--success); color: #fff; }
     .opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); }
     .opt-btn.wrong .opt-num { background: var(--danger); color: #fff; }
+
+    /* MCQ Table Options Grid styling */
+    .mcq-table-options {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .mcq-table-header-row {
+      display: grid;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .mcq-table-row {
+      display: grid;
+      gap: 8px;
+      align-items: center;
+    }
+    .opt-btn.table-opt-row {
+      align-items: center;
+    }
 
     /* Submit Bar */
     .exam-submit-card {
@@ -1248,6 +1276,8 @@
             'තාක්ෂණික දියුණුවත් සමඟ හිඟකම සම්පූර්ණයෙන්ම තුරන් වේ.'
           ],
           correct: [3],
+          diagram_svg: '',
+          table_headers: [],
           theory_note: 'හිඟකම යනු සාපේක්ෂ සංකල්පයකි.',
           explanation: 'සම්පත් සීමිත වීමත් මිනිස් වුවමනා අසීමිත වීමත් නිසා එය සියලුම සමාජවල පවතී.',
           exam_trap: 'මිල වැඩි වීම හිඟකමේ හේතුවක් නොව ප්‍රතිඵලයකි.',
@@ -1547,6 +1577,8 @@
             question: m.question || m.stem || '',
             options: Array.isArray(m.options) ? m.options : [],
             correct: normalizeCorrectArray(m.correct ?? m.answer ?? m.answers),
+            diagram_svg: m.diagram_svg || '',
+            table_headers: Array.isArray(m.table_headers) ? m.table_headers : [],
             theory_note: m.theory_note || '',
             exam_trap: m.exam_trap || m.trap || '',
             explanation: m.explanation || m.analysis || '',
@@ -2307,7 +2339,7 @@
         e.currentTarget.textContent = on ? '✕ Exit Focus' : '🎯 Focus';
       });
 
-      // ================= MCQs EXAM SIMULATOR =================
+      // ================= MCQS EXAM SIMULATOR =================
       function getCurrentExamList() {
         if (!activeExamYear) return [];
         const yearList = mcqs.filter(m => m.year === activeExamYear);
@@ -2428,6 +2460,62 @@
         }
       }
 
+      function renderOptionsHtml(m, selectedNum, isSubmitted) {
+        const headers = m.table_headers || [];
+        const hasHeaders = headers.length > 0;
+        const hasPipes = m.options.some(opt => String(opt).includes('|'));
+
+        if (hasHeaders || hasPipes) {
+          let colsCount = hasHeaders ? headers.length : Math.max(...m.options.map(opt => String(opt).split('|').length));
+          const gridTemplate = `grid-template-columns: 32px repeat(${colsCount}, 1fr);`;
+
+          let html = `<div class="mcq-table-options">`;
+          if (hasHeaders) {
+            html += `<div class="mcq-table-header-row" style="${gridTemplate}">`;
+            html += `<div></div>`;
+            headers.forEach(h => { html += `<div>${escapeHtml(h.trim())}</div>`; });
+            html += `</div>`;
+          }
+
+          m.options.forEach((opt, idx) => {
+            const num = idx + 1;
+            const parts = String(opt).split('|').map(p => p.trim());
+            let cls = '';
+            if (isSubmitted) {
+              if (m.correct.includes(num)) cls = 'correct';
+              else if (selectedNum === num) cls = 'wrong';
+            } else {
+              if (selectedNum === num) cls = 'selected';
+            }
+
+            html += `<button class="opt-btn table-opt-row ${cls}" data-opt="${num}" style="${gridTemplate}">`;
+            html += `<span class="opt-num">${num}</span>`;
+            parts.forEach(p => {
+              html += `<div>${escapeHtml(p)}</div>`;
+            });
+            html += `</button>`;
+          });
+          html += `</div>`;
+          return html;
+        } else {
+          return `
+            <div class="options-list">
+              ${m.options.map((opt, idx) => {
+                const num = idx + 1;
+                let cls = '';
+                if (isSubmitted) {
+                  if (m.correct.includes(num)) cls = 'correct';
+                  else if (selectedNum === num) cls = 'wrong';
+                } else {
+                  if (selectedNum === num) cls = 'selected';
+                }
+                return `<button class="opt-btn ${cls}" data-opt="${num}"><span class="opt-num">${num}</span><span>${escapeHtml(toPlainText(opt))}</span></button>`;
+              }).join('')}
+            </div>
+          `;
+        }
+      }
+
       function renderResultCardHtml(m, selectedNum, isCorrect) {
         const isStar = state.starredMcqs.includes(m.id);
         const distractors = m.distractor_analysis || {};
@@ -2443,15 +2531,8 @@
               <button class="mini-btn ${isStar ? 'starred' : ''}" data-act="star">${isStar ? '⭐' : '☆'}</button>
             </div>
             <div class="mcq-question">${formatRichText(m.question)}</div>
-            <div class="options-list">
-              ${m.options.map((opt, idx) => {
-                const num = idx + 1;
-                let cls = '';
-                if (m.correct.includes(num)) cls = 'correct';
-                else if (selectedNum === num) cls = 'wrong';
-                return `<div class="opt-btn ${cls}" style="cursor:default;"><span class="opt-num">${num}</span><span>${escapeHtml(toPlainText(opt))}</span></div>`;
-              }).join('')}
-            </div>
+            ${m.diagram_svg ? `<div class="diagram-svg-box" style="margin:10px 0;">${m.diagram_svg}</div>` : ''}
+            ${renderOptionsHtml(m, selectedNum, true)}
             <div class="analysis-box">
               <h4>${isCorrect ? '✅ නිවැරදි පිළිතුර!' : `❌ ඔබේ උත්තරය: (${selectedNum}) — නිවැරදි පිළිතුර: (${m.correct.join(' / ')})`}</h4>
               ${hasContent(m.theory_note) ? `<div class="theory-note-callout"><strong>📘 අදාළ Theory කෑල්ල:</strong> ${escapeHtml(toPlainText(m.theory_note))}</div>` : ''}
@@ -2594,13 +2675,8 @@
                 <button class="mini-btn ${isStar ? 'starred' : ''}" data-act="star">${isStar ? '⭐' : '☆'}</button>
               </div>
               <div class="mcq-question">${formatRichText(m.question)}</div>
-              <div class="options-list">
-                ${m.options.map((opt, idx) => {
-                  const num = idx + 1;
-                  const cls = selected === num ? 'selected' : '';
-                  return `<button class="opt-btn ${cls}" data-opt="${num}"><span class="opt-num">${num}</span><span>${escapeHtml(toPlainText(opt))}</span></button>`;
-                }).join('')}
-              </div>
+              ${m.diagram_svg ? `<div class="diagram-svg-box" style="margin:10px 0;">${m.diagram_svg}</div>` : ''}
+              ${renderOptionsHtml(m, selected, false)}
             </article>
           `;
         }).join('');
