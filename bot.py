@@ -18,7 +18,8 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 
 # Initialize Google Drive Service
 creds = service_account.Credentials.from_service_account_info(
-    GDRIVE_CREDENTIALS, scopes=["[https://www.googleapis.com/auth/drive.readonly](https://www.googleapis.com/auth/drive.readonly)"]
+        GDRIVE_CREDENTIALS, scopes=["https://www.googleapis.com/auth/drive"]
+
 )
 drive_service = build("drive", "v3", credentials=creds)
 
